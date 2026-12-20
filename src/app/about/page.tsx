@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { cn } from "cn";
 
-const Page: React.FC = () => {
+const AboutPage: React.FC = () => {
   return (
     <main>
       <div className="mb-5 text-2xl font-bold">About</div>
@@ -18,8 +18,14 @@ const Page: React.FC = () => {
           className="h-auto max-w-full rounded-full border-4 border-slate-500 p-1.5"
         />
       </div>
+      <h1 className="text-2xl font-bold text-black underline">自己紹介</h1>
+      <p className="mt-2 text-left text-base leading-[1.8] font-normal text-black">
+        ニックネーム：Koma
+        <br />
+        趣味：ゲーム(APEX、モンハンワイルズ)
+      </p>
     </main>
   );
 };
 
-export default Page;
+export default AboutPage;
