@@ -145,3 +145,12 @@
     @apply font-bold text-red-500;
   }
 }
+
+/*背景*/
+@layer components {
+  .about {
+    background-color: #0f172a;
+    color: #ffffff;
+    min-height: 100vh;
+  }
+}

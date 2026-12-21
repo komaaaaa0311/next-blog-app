@@ -4,7 +4,7 @@ import { cn } from "cn";
 
 const AboutPage: React.FC = () => {
   return (
-    <main>
+    <main className="about">
       <div className="mb-5 text-2xl font-bold">About</div>
       <div
         className={cn("mx-auto mb-5 w-full md:w-2/3", "flex justify-center")}
@@ -19,11 +19,11 @@ const AboutPage: React.FC = () => {
         />
       </div>
       <h1 className="text-2xl font-bold text-black underline">自己紹介</h1>
-      <p className="mt-2 text-left text-base leading-[1.8] font-normal text-black">
-        ニックネーム：Koma
-        <br />
-        趣味：ゲーム(APEX、モンハンワイルズ)
-      </p>
+      <ul className="mt-2 text-left text-base leading-[1.8] font-normal text-black">
+        <li>ニックネーム：Koma</li>
+        <li>趣味：ゲーム(APEX、モンハンワイルズ)、映画鑑賞</li>
+        <li>特技：サッカー</li>
+      </ul>
     </main>
   );
 };
