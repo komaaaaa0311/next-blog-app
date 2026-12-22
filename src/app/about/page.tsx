@@ -30,7 +30,7 @@ const AboutPage: React.FC = () => {
       <br />
       <a
         href="https://komaaaaa0311.github.io/koma-portfolio/"
-        className="amecomi-button"
+        className="amecomi-button amecomi-button:hover amecomi-button:active"
         target="_blank"
         rel="noreferrer"
       >
