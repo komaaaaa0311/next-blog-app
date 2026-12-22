@@ -12,18 +12,30 @@ const AboutPage: React.FC = () => {
         <Image
           src="/images/avatar.png"
           alt="ブログ運営者のアバター"
-          width={350}
+          width={300}
           height={350}
           preload
           className="h-auto max-w-full rounded-full border-4 border-slate-500 p-1.5"
         />
       </div>
-      <h1 className="text-2xl font-bold text-black underline">自己紹介</h1>
+      <h1 className="text-2xl font-bold text-black underline">Profile</h1>
+      <p>
+        高専の情報系の学科に通う学生です。現在はWebアプリケーションの開発を中心にプログラミングを勉強しています。
+      </p>
       <ul className="mt-2 text-left text-base leading-[1.8] font-normal text-black">
         <li>ニックネーム：Koma</li>
         <li>趣味：ゲーム(APEX、モンハンワイルズ)、映画鑑賞</li>
         <li>特技：サッカー</li>
       </ul>
+      <br />
+      <a
+        href="https://komaaaaa0311.github.io/koma-portfolio/"
+        className="amecomi-button"
+        target="_blank"
+        rel="noreferrer"
+      >
+        Portfolioを見る
+      </a>
     </main>
   );
 };

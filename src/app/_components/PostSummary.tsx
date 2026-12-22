@@ -1,5 +1,6 @@
 "use client";
 import type { Post } from "@/app/_types/Post";
+import Link from "next/link";
 
 type Props = {
   post: Post;
