@@ -1,29 +1,36 @@
-const sampleUrl = "https://w1980.blob.core.windows.net/pg3/posts.json";
+import { prisma } from "@/lib/prisma";
+import { NextResponse } from "next/server";
 
-export async function GET() {
-  const endpoint = process.env.MICROCMS_BASE_EP;
-  const apiKey = process.env.MICROCMS_API_KEY;
-  if (Boolean(endpoint) !== Boolean(apiKey)) {
-    return Response.json(
-      { error: "microCMS の設定が不足しています" },
+export const GET = async () => {
+  try {
+    const posts = await prisma.post.findMany({
+      // ◀ 推論を利用して posts の型を決定
+      select: {
+        id: true,
+        title: true,
+        content: true,
+        createdAt: true,
+        categories: {
+          select: {
+            category: {
+              select: {
+                id: true,
+                name: true,
+              },
+            },
+          },
+        },
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+    return NextResponse.json(posts);
+  } catch (error) {
+    console.error(error);
+    return NextResponse.json(
+      { error: "投稿記事の一覧の取得に失敗しました" },
       { status: 500 },
     );
   }
-
-  try {
-    const response = await fetch(endpoint ? `${endpoint}/posts` : sampleUrl, {
-      cache: "no-store",
-      headers: apiKey ? { "X-MICROCMS-API-KEY": apiKey } : {},
-    });
-    if (!response.ok) throw new Error();
-    const data = await response.json();
-    const contents = endpoint ? data.contents : data;
-    if (!Array.isArray(contents)) throw new Error();
-    return Response.json({ contents });
-  } catch {
-    return Response.json(
-      { error: "記事一覧を取得できませんでした" },
-      { status: 502 },
-    );
-  }
-}
+};

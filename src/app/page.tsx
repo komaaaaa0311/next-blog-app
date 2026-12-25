@@ -12,7 +12,7 @@ const Page: React.FC = () => {
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const response = await fetch("/api/posts", { cache: "no-store" });
+        const response = await fetch("/api/microcms/posts", { cache: "no-store" });
         if (!response.ok) {
           throw new Error("データの取得に失敗しました");
         }

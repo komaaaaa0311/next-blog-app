@@ -10,6 +10,7 @@ const eslintConfig = defineConfig([
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
+    "src/generated/prisma/**",
     "build/**",
     "next-env.d.ts",
   ]),
