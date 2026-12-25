@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "avataaars.io",
       },
+      { protocol: "https", hostname: "w1980.blob.core.windows.net" },
+      { protocol: "https", hostname: "images.microcms-assets.io" },
     ],
   },
 };
