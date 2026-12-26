@@ -26,7 +26,7 @@ const PostSummary: React.FC<Props> = (props) => {
           {getcategory.map((category) => (
             <div
               key={category.id}
-              className="rounded-2xl border-1 border-gray-500"
+              className="rounded-2xl border border-gray-500"
             >
               {category.name}
             </div>
