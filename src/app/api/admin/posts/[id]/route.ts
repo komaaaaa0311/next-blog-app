@@ -1,10 +1,13 @@
+import { requireLogin } from "@/lib/requireLogin";
 import { revalidateTag } from "next/cache";
 import { InvalidPost, readPost } from "@/lib/postInput";
 import { prisma } from "@/lib/prisma";
 
 type Context = RouteContext<"/api/admin/posts/[id]">;
 
-export async function DELETE(_: Request, { params }: Context) {
+export async function DELETE(req: Request, { params }: Context) {
+  const unauthorized = await requireLogin(req);
+  if (unauthorized) return unauthorized;
   const { id } = await params;
   try {
     const post = await prisma.post.delete({ where: { id } });
@@ -20,6 +23,8 @@ export async function DELETE(_: Request, { params }: Context) {
 }
 
 export async function PUT(req: Request, { params }: Context) {
+  const unauthorized = await requireLogin(req);
+  if (unauthorized) return unauthorized;
   const { id } = await params;
   try {
     const { title, content, categoryIds, coverImageURL, keepCover } =

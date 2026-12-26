@@ -1,4 +1,5 @@
 "use client";
+import {adminRequest} from "@/lib/adminRequest";
 import { useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpinner } from "@fortawesome/free-solid-svg-icons";
@@ -75,7 +76,7 @@ const Page: React.FC = () => {
     // ▼▼ 追加 ウェブAPI (/api/admin/categories) にPOSTリクエストを送信する処理
     try {
       const requestUrl = "/api/admin/categories";
-      const res = await fetch(requestUrl, {
+      const res = await adminRequest(requestUrl, {
         method: "POST",
         cache: "no-store",
         headers: {

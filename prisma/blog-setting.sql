@@ -1,0 +1,7 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS public."BlogSetting" (
+  "key" TEXT PRIMARY KEY,
+  "value" TEXT NOT NULL
+);
+ALTER TABLE public."BlogSetting" ENABLE ROW LEVEL SECURITY;
+COMMIT;

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+  <defs>
+    <pattern id="lights" width="30" height="36" patternUnits="userSpaceOnUse">
+      <path fill="#9dcaff" opacity=".35" d="M2 2h4v6H2zM22 2h4v6h-4zM12 14h4v6h-4zM2 26h4v6H2zM12 26h4v6h-4z"/>
+      <path fill="#fff4bb" d="M12 2h4v6h-4zM22 14h4v6h-4z"/>
+    </pattern>
+    <pattern id="bands" width="20" height="11" patternUnits="userSpaceOnUse">
+      <path fill="#abbaff" opacity=".5" d="M0 0h16v3H0z"/>
+    </pattern>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-color="#182952" stop-opacity="0"/>
+      <stop offset="1" stop-color="#090f2a"/>
+    </linearGradient>
+  </defs>
+  <!-- Distant rooftops -->
+  <path fill="#171745" opacity=".48" d="M0 360V113h23v32h18V91h8V78h5V51h2v27h6v13h10v94h38v-74h15v-9h17v9h8v42h21V67h27V41h3v26h9v104h38v-45h40V93h60v114h22v153Z"/>
+  <g fill="#111938" stroke="#10132d" stroke-width="3" stroke-linejoin="round">
+    <path d="M-4 360V181l35-11 13 9v181M61 360V137h7v-16h7v-12h12v12h8v16h9v223M81 109V72"/>
+    <path d="M110 360V211l44-14 19 9v154M187 360V167h11v-13h29v13h11v193M257 360V97h15v-14h19v14h18v263M321 360V180h41v180"/>
+  </g>
+  <circle cx="81" cy="72" r="2.4" fill="#fff"/>
+  <path fill="url(#lights)" d="M0 185l28-9v184H0zM65 142h25v218H65zM191 173h28v187h-28zM260 102h33v258h-33z"/>
+  <path fill="url(#bands)" d="M114 215l37-12v157h-37zM325 184h35v176h-35z"/>
+  <path fill="none" stroke="#a9cbff" stroke-width="2" opacity=".8" d="M0 182l30-10M61 219v-82h7v-16h7v-12h11M110 211l44-14M187 167h11v-13h29M257 97h15V83h19"/>
+  <path fill="#0b112b" d="M0 360v-73h22v-40h7v-13h21v13h22v57h16v-25h51v-34h35v26h33v9h24v-65h28v44h44v37h57v64Z"/>
+  <path fill="url(#lights)" d="M25 251h37v101H25zM91 286h40v74H91zM142 249h27v111h-27zM234 219h22v141h-22z"/>
+  <path fill="url(#fade)" d="M0 222h360v138H0z"/>
+</svg>

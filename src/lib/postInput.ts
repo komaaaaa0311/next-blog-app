@@ -3,7 +3,7 @@ import { DEFAULT_COVER, MAX_PHOTO_BYTES, PHOTO_TYPES } from "./cover";
 
 export class InvalidPost extends Error {}
 
-async function encodePhoto(file: File) {
+export async function encodePhoto(file: File) {
   if (!PHOTO_TYPES.includes(file.type) || file.size > MAX_PHOTO_BYTES)
     throw new InvalidPost("8MB以内のJPEG、PNG、WebPを選んでください。");
   try {

@@ -5,6 +5,7 @@ const menu = [
   ["/admin/posts/new", "記事を投稿"],
   ["/admin/categories", "カテゴリ一覧"],
   ["/admin/categories/new", "カテゴリを作成"],
+  ["/admin/cover", "デフォルト画像を変更"],
 ];
 
 export default function Admin() {

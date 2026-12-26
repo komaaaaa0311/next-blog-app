@@ -1,3 +1,4 @@
+import { requireLogin } from "@/lib/requireLogin";
 import { revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { NextResponse, NextRequest } from "next/server";
@@ -15,6 +16,8 @@ type RequestBody = {
 };
 
 export const PUT = async (req: NextRequest, routeParams: RouteParams) => {
+  const unauthorized = await requireLogin(req);
+  if (unauthorized) return unauthorized;
   try {
     const { id } = await routeParams.params;
     const { name }: RequestBody = await req.json();
@@ -35,6 +38,8 @@ export const PUT = async (req: NextRequest, routeParams: RouteParams) => {
 // ▲▲▲ 追加: ここまで ▲▲▲
 
 export const DELETE = async (req: NextRequest, routeParams: RouteParams) => {
+  const unauthorized = await requireLogin(req);
+  if (unauthorized) return unauthorized;
   try {
     const { id } = await routeParams.params;
     const category: Category = await prisma.category.delete({ where: { id } });

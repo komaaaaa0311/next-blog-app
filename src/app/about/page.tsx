@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faGamepad,
@@ -6,44 +8,54 @@ import {
   faFutbol,
   faLaptopCode,
 } from "@fortawesome/free-solid-svg-icons";
+import { about, hobbies } from "./content";
 import s from "./page.module.css";
 
-const hobbies = [
-  {
-    title: "ゲーム",
-    icon: faGamepad,
-    text: "APEXやモンハンワイルズで遊んでいます。",
-  },
-  {
-    title: "映画鑑賞",
-    icon: faFilm,
-    text: "ゲームと並んで好きなのが、映画を観ることです。",
-  },
-  {
-    title: "サッカー",
-    icon: faFutbol,
-    text: "特技はサッカー。パソコンから離れて体を動かす時間も好きです。",
-  },
-];
+// public/images に同名の写真を置くとアイコンから切り替わる。
+function hobbyImage(name: string) {
+  for (const extension of ["webp", "jpg", "jpeg", "png"]) {
+    const file = `${name}.${extension}`;
+    if (existsSync(join(process.cwd(), "public", "images", file))) {
+      return `/images/${file}`;
+    }
+  }
+}
+
+const icons = { game: faGamepad, movie: faFilm, soccer: faFutbol };
 function Panel({
   title,
   children,
   icon,
+  image,
 }: {
   title: string;
   children: React.ReactNode;
   icon?: typeof faFilm;
+  image?: string;
 }) {
   return (
-    <section className={s.panel}>
-      {icon && (
-        <div className={s.art}>
-          <FontAwesomeIcon icon={icon} />
+    <section id={title} className={s.panel}>
+      <div className={s.panelBody}>
+        {(image || icon) && (
+          <div className={s.art}>
+            {image ? (
+              <div className={s.photo}>
+                <Image
+                  src={image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 900px) 100vw, 420px"
+                />
+              </div>
+            ) : (
+              icon && <FontAwesomeIcon icon={icon} />
+            )}
+          </div>
+        )}
+        <div className={s.copy}>
+          <h2>{title}</h2>
+          {children}
         </div>
-      )}
-      <div className={s.copy}>
-        <h2>{title}</h2>
-        {children}
       </div>
     </section>
   );
@@ -54,72 +66,69 @@ export default function About() {
       <h1 className="sr-only">Komaについて</h1>
       <div className={s.intro}>
         <div className={s.art}>
-          <Image
-            src="/images/avatar.png"
-            alt="Komaのアバター"
-            width={300}
-            height={350}
-            preload
-          />
+          <div className={s.photo}>
+            <Image
+              src="/images/avatar.png"
+              alt="Komaのアバター"
+              fill
+              sizes="(max-width: 900px) 100vw, 570px"
+              preload
+            />
+          </div>
         </div>
-        <Panel title="自己紹介">
-          <p>
-            はじめまして、Komaです。高専の情報系の学科に通う学生です。現在はWebアプリケーションの開発を中心にプログラミングを勉強しています。
-          </p>
+        <Panel title={about.intro.title}>
+          <p>{about.intro.content[0]}</p>
         </Panel>
       </div>
       <div className={s.pair}>
-        <Panel title="このブログについて">
-          <p>
-            Web開発の勉強で試したことや、つまずいたところを記事にまとめるブログです。気になるテーマがあれば、HOMEのカテゴリから探してみてください。
-          </p>
+        <Panel title={about.blog.title}>
+          <p>{about.blog.content[0]}</p>
         </Panel>
-        <Panel title="プロフィール">
+        <Panel title={about.profile.title}>
           <ul>
-            <li>ニックネーム：Koma</li>
-            <li>専攻：情報系</li>
-            <li>趣味：ゲーム・映画鑑賞</li>
-            <li>特技：サッカー</li>
+            <li>{about.profile.content[0]}</li>
+            <li>{about.profile.content[1]}</li>
+            <li>{about.profile.content[2]}</li>
+            <li>{about.profile.content[3]}</li>
           </ul>
         </Panel>
       </div>
       <div className={s.hobbies}>
         {hobbies.map((h) => (
-          <Panel key={h.title} title={h.title} icon={h.icon}>
+          <Panel
+            key={h.title}
+            title={h.title}
+            icon={icons[h.image]}
+            image={hobbyImage(h.image)}
+          >
             <p>{h.text}</p>
           </Panel>
         ))}
       </div>
       <div className={s.pair}>
-        <Panel title="プログラミング">
-          <p>
-            画面のレイアウトを考えたり、データを取得して表示したり。このブログを作りながら、Webアプリの仕組みを学んでいます。
-          </p>
+        <Panel title={about.coding.title}>
+          <p>{about.coding.content[0]}</p>
         </Panel>
-        <Panel title="学習中の技術">
+        <Panel title={about.skills.title}>
           <ul className={s.tags}>
-            {["Next.js", "TypeScript", "CSS", "Prisma"].map((name) => (
+            {about.skills.tags.map((name) => (
               <li key={name}>{name}</li>
             ))}
           </ul>
-          <p>フロントエンドからデータベースまで、少しずつ学習中です。</p>
+          <p>{about.skills.content[0]}</p>
         </Panel>
       </div>
       <div className={s.work}>
-        <Panel title="制作物">
-          <p>
-            このブログも制作物のひとつです。記事を探せるトップページや、漫画のコマ割りを取り入れた自己紹介ページを作りました。
-          </p>
+        <Panel title={about.work.title}>
+          <p>{about.work.content[0]}</p>
         </Panel>
         <div className={s.art}>
           <FontAwesomeIcon icon={faLaptopCode} />
         </div>
       </div>
       <div className={s.goal}>
-        <Panel title="今後の目標">
-          <p>
-            パソコンでもスマホでも、読みやすく使いやすいWebアプリを作れるようになることです。
-          </p>
+        <Panel title={about.goal.title}>
+          <p>{about.goal.content[0]}</p>
         </Panel>
         <a
           className="amecomi-button"

@@ -6,6 +6,7 @@ export default function ComicBackdrop() {
       <div className={styles.sky} />
       <div className={styles.web} />
       <div className={styles.web} />
+      <div className={styles.city} />
     </div>
   );
 }

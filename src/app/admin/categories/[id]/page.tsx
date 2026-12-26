@@ -1,4 +1,5 @@
 "use client";
+import {adminRequest} from "@/lib/adminRequest";
 import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -87,7 +88,7 @@ const Page: React.FC = () => {
 
     try {
       const requestUrl = `/api/admin/categories/${id}`;
-      const res = await fetch(requestUrl, {
+      const res = await adminRequest(requestUrl, {
         method: "PUT",
         cache: "no-store",
         headers: {
@@ -125,7 +126,7 @@ const Page: React.FC = () => {
     setIsSubmitting(true);
     try {
       const requestUrl = `/api/admin/categories/${id}`;
-      const res = await fetch(requestUrl, {
+      const res = await adminRequest(requestUrl, {
         method: "DELETE",
         cache: "no-store",
       });

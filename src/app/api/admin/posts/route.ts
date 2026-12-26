@@ -1,8 +1,12 @@
+import { requireLogin } from "@/lib/requireLogin";
+import { deleteItems } from "@/lib/deleteItems";
 import { revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { InvalidPost, readPost } from "@/lib/postInput";
 
 export async function POST(req: Request) {
+  const unauthorized = await requireLogin(req);
+  if (unauthorized) return unauthorized;
   try {
     const { categoryIds, title, content, coverImageURL } = await readPost(req);
     const categories = await prisma.category.count({
@@ -36,3 +40,5 @@ export async function POST(req: Request) {
     );
   }
 }
+
+export const DELETE = (req: Request) => deleteItems(req, "posts");

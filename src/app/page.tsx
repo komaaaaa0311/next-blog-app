@@ -1,10 +1,11 @@
 import { connection } from "next/server";
 import { getArticles } from "@/lib/articles";
 import ArticleIndex from "./_components/ArticleIndex";
+import { excerpt } from "@/lib/excerpt";
 
 export default async function Home() {
   await connection();
-  const posts = await getArticles().catch(() => null);
+  const posts = await getArticles(undefined, true).catch(() => null);
   if (!posts)
     return (
       <main className="comic-panel" role="alert">
@@ -13,12 +14,9 @@ export default async function Home() {
     );
   return (
     <ArticleIndex
-      posts={posts.map(({ id, title, createdAt, categories, coverImage }) => ({
-        id,
-        title,
-        createdAt,
-        categories,
-        coverImage,
+      posts={posts.map(({ content, ...post }) => ({
+        ...post,
+        excerpt: excerpt(content),
       }))}
     />
   );

@@ -10,6 +10,7 @@
   border: var(--outline);
   box-shadow: var(--shadow);
   background:
+    var(--halftone),
     linear-gradient(
       112deg,
       transparent 36%,
@@ -19,9 +20,7 @@
     url("/images/web.svg") left top / 16rem no-repeat,
     var(--web-red);
   color: var(--ink);
-  font:
-    italic 800 clamp(1rem, 2vw, 1.5rem)/1.15 "Barlow Condensed",
-    sans-serif;
+  font: italic 800 clamp(1rem, 2vw, 1.5rem)/1.15 var(--display-font);
   letter-spacing: 0.015em;
 }
 .brand {
@@ -42,39 +41,38 @@
   paint-order: stroke fill;
 }
 .header nav {
+  position: relative;
+  z-index: 6;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: clamp(0.45rem, 1.4vw, 1.2rem);
 }
-.header nav :is(a, button) {
+:is(.header nav > a, .header nav button) {
+  text-transform: uppercase;
+  font: inherit;
   padding: 0.32em 0.45em;
   cursor: pointer;
   border: 2px solid transparent;
   -webkit-text-stroke: 0.03em;
 }
-.header nav :is([aria-current], a:hover, button:hover) {
+:is(.header nav > a, .header nav button):is(
+  [aria-current],
+  [aria-expanded="true"],
+  :hover,
+  :focus-visible
+) {
   transform: rotate(-3deg);
   background: var(--web-blue);
   color: white;
   border-color: var(--ink);
   box-shadow: 2px 2px var(--ink);
 }
-.header nav :is(button, a[href="/login"], a[href="/admin"]) {
-  font-size: 0.78em;
-  letter-spacing: 0;
-  color: white;
-  background: var(--ink);
-  border-color: var(--ink);
-  border-radius: 2rem;
-}
-.header nav :is(button, a[href="/login"], a[href="/admin"]):hover {
-  background: var(--red);
-}
 @media (max-width: 880px) {
   .header {
     background:
+      var(--halftone),
       linear-gradient(
         transparent 3.9rem,
         var(--ink) 3.9rem 4.08rem,
@@ -95,14 +93,14 @@
     width: 100%;
     gap: 0.35rem;
   }
-  .header nav :is(a, button) {
+  :is(.header nav > a, .header nav button) {
     padding: 0.35em;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .brand,
-  .header nav :is(a, button),
+  :is(.header nav > a, .header nav button),
   .header svg {
     transition:
       scale 0.28s var(--spring),
@@ -117,12 +115,8 @@
     rotate: -16deg;
     scale: 1.1;
   }
-  .header nav :is(a, button):is(:hover, :focus-visible) {
-    scale: 1.09;
-    rotate: -4deg;
-  }
-  .header a[href="/#search"]:hover svg {
-    rotate: -24deg;
-    scale: 1.18;
+  :is(.header nav > a, .header nav button):is(:hover, :focus-visible) {
+    scale: 1.04;
+    rotate: 1deg;
   }
 }

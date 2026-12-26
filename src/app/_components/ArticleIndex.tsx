@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { coverUrl } from "@/lib/cover";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Post } from "../_types/Post";
@@ -7,8 +8,14 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass, faSpider } from "@fortawesome/free-solid-svg-icons";
 import s from "./ArticleIndex.module.css";
 
-type Article = Omit<Post, "content">;
+type Article = Omit<Post, "content"> & { excerpt: string };
 const PAGE_SIZE = 6;
+const dateFormat = new Intl.DateTimeFormat("ja-JP", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  timeZone: "Asia/Tokyo",
+});
 function Cover({
   post,
   featured = false,
@@ -18,37 +25,38 @@ function Cover({
 }) {
   return (
     <div className={s.cover}>
-      {post.coverImage?.url && (
-        <Image
-          unoptimized
-          fill
-          loading={featured ? "eager" : "lazy"}
-          src={post.coverImage.url}
-          alt=""
-        />
-      )}
+      <Image
+        unoptimized
+        fill
+        fetchPriority={featured ? "high" : "auto"}
+        loading={featured ? "eager" : "lazy"}
+        src={coverUrl(post.coverImage?.url)}
+        alt=""
+      />
     </div>
   );
 }
 function ArticleDate({ date }: { date: string }) {
-  return (
-    <time dateTime={date}>
-      {new Date(date).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" })}
-    </time>
-  );
+  return <time dateTime={date}>{dateFormat.format(new Date(date))}</time>;
 }
 export default function ArticleIndex({ posts }: { posts: Article[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [page, setPage] = useState(1);
   const latest = posts[0];
-  const categories = [
-    ...new Set(posts.flatMap((p) => p.categories.map((c) => c.name))),
-  ];
-  const filtered = posts.filter(
-    (p) =>
-      (!category || p.categories.some((c) => c.name === category)) &&
-      p.title.toLowerCase().includes(query.trim().toLowerCase()),
+  const categories = useMemo(
+    () => [...new Set(posts.flatMap((p) => p.categories.map((c) => c.name)))],
+    [posts],
+  );
+  const term = query.trim().toLowerCase();
+  const filtered = useMemo(
+    () =>
+      posts.filter(
+        (p) =>
+          (!category || p.categories.some((c) => c.name === category)) &&
+          p.title.toLowerCase().includes(term),
+      ),
+    [posts, term, category],
   );
   const count = Math.ceil(filtered.length / PAGE_SIZE);
   return (
@@ -60,11 +68,20 @@ export default function ArticleIndex({ posts }: { posts: Article[] }) {
             <FontAwesomeIcon icon={faSpider} />
           </span>
           <div className={s.intro}>
-            <strong>最新記事</strong>
-            <ArticleDate date={latest.createdAt} />
+            <div className={s.kicker}>
+              <strong>最新記事</strong>
+              <ArticleDate date={latest.createdAt} />
+            </div>
             <h2>{latest.title}</h2>
+            {latest.categories.length > 0 && (
+              <ul className={s.topics}>
+                {latest.categories.map((c) => (
+                  <li key={c.id}>{c.name}</li>
+                ))}
+              </ul>
+            )}
             <Link className="amecomi-button" href={"/posts/" + latest.id}>
-              記事を読む →
+              記事を読む <span aria-hidden="true">→</span>
             </Link>
           </div>
         </section>
@@ -127,6 +144,7 @@ export default function ArticleIndex({ posts }: { posts: Article[] }) {
                   ))}
                 </div>
                 <h2>{post.title}</h2>
+                {post.excerpt && <p className={s.excerpt}>{post.excerpt}</p>}
               </Link>
             ))}
         </div>

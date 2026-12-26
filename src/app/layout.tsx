@@ -8,6 +8,7 @@ import "@fortawesome/fontawesome-svg-core/styles.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
 config.autoAddCss = false;
 import Header from "@/app/_components/Header";
+import BackButton from "@/app/_components/BackButton";
 import ComicBackdrop from "@/app/_components/ComicBackdrop";
 
 export const metadata: Metadata = {
@@ -26,7 +27,10 @@ const RootLayout: React.FC<Props> = (props) => {
       <body>
         <ComicBackdrop />
         <Header />
-        <div className="site-content">{children}</div>
+        <div className="site-content">
+          <BackButton />
+          {children}
+        </div>
       </body>
     </html>
   );

@@ -5,7 +5,7 @@
   display: grid;
   gap: var(--gap);
   padding: clamp(1rem, 3vw, 2.5rem) clamp(6px, 1vw, 14px);
-  background: var(--paper);
+  background: var(--printed-paper);
   border: var(--outline);
   box-shadow: var(--shadow);
 }
@@ -20,9 +20,10 @@
 .work,
 .goal {
   border: var(--outline);
-  background: var(--paper);
+  background: var(--printed-paper);
 }
 .panel {
+  scroll-margin-top: 2rem;
   counter-increment: panel;
   min-width: 0;
 }
@@ -53,6 +54,7 @@
   -webkit-text-stroke: 1px;
 }
 .art {
+  position: relative;
   display: grid;
   place-items: center;
   background: var(--dots), var(--panel-color, #719fd5);
@@ -85,10 +87,15 @@
   background: var(--red);
   border-color: var(--ink);
 }
-.art img {
-  height: clamp(240px, 29vw, 340px);
-  width: auto;
-  object-fit: contain;
+/* コマの傾きだけを打ち消す。上下の余白は傾いた角まで写真を覆うため。 */
+.photo {
+  position: absolute;
+  inset: -6% 0;
+  transform: skewY(1.6deg);
+}
+.photo img {
+  object-fit: cover;
+  object-position: var(--focus, center);
 }
 .intro,
 .work,
@@ -102,9 +109,27 @@
   border: 0;
 }
 .intro {
-  grid-template-columns: 46% 1fr;
+  grid-template-columns: 51% 1fr;
+  --focus: 50% 35%;
 }
-.intro .art,
+.intro .art {
+  align-self: stretch;
+  min-height: clamp(280px, 34vw, 400px);
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 83% 100%, 0 100%);
+}
+.intro .art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  clip-path: polygon(
+    calc(100% - var(--stroke)) 0,
+    100% 0,
+    83% 100%,
+    calc(83% - var(--stroke)) 100%
+  );
+}
 .work .art {
   align-self: stretch;
   transform: skewX(-14deg);
@@ -112,12 +137,8 @@
   margin-left: calc(-1 * var(--slant));
   padding-left: var(--slant);
 }
-.intro img,
 .work svg {
   transform: skewX(14deg) skewY(1.6deg);
-}
-.intro .copy {
-  padding-left: var(--slant);
 }
 .pair,
 .hobbies {
@@ -128,27 +149,22 @@
   grid-template-columns: 1.45fr 1fr;
 }
 /* Overscan the outer edges so adjacent panels share parallel diagonals. */
-.pair .panel,
-.hobbies .panel {
+.pair .panel {
   transform: skewX(-10deg);
 }
-.pair .copy,
-.hobbies .copy {
+.pair .copy {
   transform: skewX(10deg) skewY(1.6deg);
   padding-inline: clamp(26px, 4vw, 48px);
 }
-.pair .panel:first-child,
-.hobbies .panel:first-child {
+.pair .panel:first-child {
   margin-left: calc(-1 * var(--slant));
   padding-left: var(--slant);
 }
-.pair .panel:last-child,
-.hobbies .panel:last-child {
+.pair .panel:last-child {
   margin-right: calc(-1 * var(--slant));
   padding-right: var(--slant);
 }
-.pair::after,
-.hobbies::after {
+.pair::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -158,12 +174,43 @@
 .hobbies {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+/* 隣のコマと同じ幅だけ重ね、外側は垂直、内側だけ斜めに切る。 */
+@media (min-width: 901px) {
+  .hobbies .panel {
+    --left: calc(var(--slant) / 2);
+    --right: calc(var(--slant) / 2);
+    --frame: polygon(
+      var(--left) 0,
+      100% 0,
+      calc(100% - var(--right)) 100%,
+      0 100%
+    );
+
+    margin-inline: calc(var(--left) / -2) calc(var(--right) / -2);
+    clip-path: var(--frame);
+    border: 0;
+    padding: var(--stroke);
+    background: var(--ink);
+    display: grid;
+  }
+  .hobbies .panel:first-child {
+    --left: 0px;
+  }
+  .hobbies .panel:last-child {
+    --right: 0px;
+  }
+  .hobbies .panelBody {
+    background: var(--printed-paper);
+    clip-path: var(--frame);
+    min-width: 0;
+  }
+  .hobbies .panel .copy {
+    padding-inline: calc(1rem + var(--left) / 2) calc(1rem + var(--right));
+  }
+}
 .hobbies .art {
   height: clamp(120px, 16vw, 190px);
   border-bottom: var(--outline);
-}
-.hobbies svg {
-  transform: skewX(10deg);
 }
 .hobbies .copy {
   padding: 1rem 2rem 2rem;
@@ -222,8 +269,21 @@
     padding: 1.25rem;
   }
   .pair::after,
-  .hobbies::after {
+  .intro .art::after {
     display: none;
+  }
+  .sheet .intro .art {
+    clip-path: none;
+    aspect-ratio: 1.35;
+    width: 100%;
+  }
+  .sheet .photo {
+    transform: none;
+    inset: 0;
+  }
+  .sheet .hobbies .art {
+    height: auto;
+    aspect-ratio: 2 / 1;
   }
   .intro .art,
   .work .art {
@@ -266,9 +326,8 @@
     rotate: -4deg;
     box-shadow: 2px 2px var(--ink);
   }
-  .intro:hover img {
-    scale: 1.08;
-    rotate: 3deg;
+  .art:hover img {
+    scale: 1.04;
   }
   .hobbies .panel:hover svg,
   .work:hover svg {

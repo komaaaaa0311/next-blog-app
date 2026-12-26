@@ -1,11 +1,11 @@
 .hero {
-  background: linear-gradient(135deg, #fff 55%, #e5efff);
+  background: var(--halftone), linear-gradient(135deg, #fff 55%, #e5efff);
   box-shadow: var(--shadow);
   position: relative;
   display: grid;
   grid-template-columns: 56% 1fr;
   border: var(--outline);
-  min-height: clamp(320px, 40vw, 460px);
+  min-height: clamp(290px, 34vw, 380px);
 }
 .cover {
   position: relative;
@@ -40,33 +40,70 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  gap: 1rem;
-  padding: 8% 7%;
+  gap: clamp(0.9rem, 1.5vw, 1.35rem);
+  padding: 3rem 8% 3rem 10%;
   flex-direction: column;
   min-width: 0;
 }
-.intro strong {
-  font-size: 1rem;
-  letter-spacing: 0.1em;
-  border-left: 5px solid var(--red);
-  padding-left: 0.7rem;
+.kicker,
+.topics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+.kicker strong {
+  background: var(--web-blue);
+  color: white;
+  font: 700 0.88rem/1.5 var(--heading-font);
+  letter-spacing: 0.12em;
+  padding: 0.22em 0.85em;
+  transform: skew(-8deg);
+}
+.topics li {
+  font-size: 0.9rem;
+  color: #34506f;
+  font-weight: 600;
+}
+.topics li::before {
+  content: "#";
   color: var(--red);
-  font-weight: 700;
+  margin-right: 0.15em;
+}
+.intro a {
+  margin: 0.35rem 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+.intro a span {
+  font: 700 1.5rem/1 system-ui;
+}
+.intro a:hover span {
+  transform: translateX(4px);
 }
 .intro h2 {
-  font-size: clamp(1.65rem, 3.3vw, 2.7rem);
-  line-height: 1.4;
+  text-wrap: balance;
+  letter-spacing: 0.025em;
+  width: 100%;
+  font-size: clamp(1.7rem, 3.3vw, 2.8rem);
+  line-height: 1.38;
 }
-.intro time {
+.intro time,
+.meta time {
+  font-family: var(--number-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
   color: #45516b;
-  font-weight: 700;
+  font-weight: 600;
+  font-size: 0.88rem;
 }
 .archive {
   margin-top: 1.5rem;
   border: var(--outline);
   box-shadow: var(--shadow);
   padding: clamp(12px, 3vw, 36px);
-  background: var(--paper);
+  background: var(--printed-paper);
 }
 .toolbar,
 .toolbar label,
@@ -124,19 +161,20 @@
   gap: clamp(14px, 2vw, 24px);
 }
 .card {
-  background: white;
+  background: var(--printed-paper);
   box-shadow: 2px 3px var(--ink);
   border: 2px solid;
   border-radius: 5px;
   overflow: hidden;
 }
-.card:hover {
-  translate: -2px -2px;
-  box-shadow: 6px 6px var(--red);
+.card:is(:hover, :focus-visible) {
+  box-shadow:
+    3px 3px var(--web-blue),
+    6px 6px var(--red);
 }
 .card .cover {
   border-bottom: 3px solid;
-  aspect-ratio: 2.1;
+  aspect-ratio: 2.55;
 }
 .meta {
   margin: 1rem 5% 0.5rem;
@@ -153,6 +191,16 @@
 .card h2 {
   margin: 0 5% 1rem;
   font-size: clamp(1.1rem, 2vw, 1.6rem);
+}
+.excerpt {
+  margin: -0.5rem 5% 1.15rem;
+  color: #465679;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 .pages {
   justify-content: center;
@@ -175,7 +223,7 @@
   .hero .cover {
     position: relative;
     inset: auto;
-    aspect-ratio: 2;
+    aspect-ratio: 2.35;
     clip-path: none;
     border-bottom: var(--outline);
   }
@@ -183,14 +231,9 @@
   .hero .cover::before {
     clip-path: none;
   }
-  .intro strong,
-  .intro time {
-    margin-left: 0;
-  }
   .intro {
-    padding: 1rem;
-    align-items: center;
-    gap: 0.65rem;
+    padding: 1.5rem 1.25rem 1.75rem;
+    gap: 0.85rem;
   }
   .toolbar label,
   .toolbar input {
@@ -235,8 +278,13 @@
 .cover {
   overflow: hidden;
 }
+.toolbar input:focus {
+  outline: none;
+  box-shadow: none;
+}
 .toolbar label:focus-within {
-  box-shadow: 5px 5px var(--teal);
+  background: #edf4ff;
+  color: var(--teal);
 }
 .card:is(:hover, :focus-visible) h2 {
   color: var(--teal);
@@ -250,7 +298,7 @@
   .filters button,
   .pages button,
   .toolbar svg,
-  .intro strong {
+  .intro a span {
     transition:
       translate 0.2s,
       rotate 0.2s,
@@ -260,11 +308,10 @@
     transition: scale 0.4s ease-out;
   }
   .card:is(:hover, :focus-visible) {
-    rotate: -1.2deg;
-    translate: 0 -5px;
+    translate: 0 -3px;
   }
   .card:is(:hover, :focus-visible) img {
-    scale: 1.08;
+    scale: 1.035;
   }
 
   .toolbar label:is(:hover, :focus-within) svg {
@@ -273,8 +320,8 @@
   }
   .filters button:is(:hover, :focus-visible),
   .pages button:is(:hover, :focus-visible) {
-    translate: 0 -4px;
-    box-shadow: 0 4px var(--teal);
+    translate: 0 -2px;
+    box-shadow: 0 2px var(--ink);
   }
 }
 @keyframes swing {

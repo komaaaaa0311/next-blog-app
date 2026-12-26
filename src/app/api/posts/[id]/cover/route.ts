@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { DEFAULT_COVER } from "@/lib/cover";
+import { DEFAULT_COVER, coverUrl } from "@/lib/cover";
 
 export async function GET(
   req: Request,
@@ -10,7 +10,7 @@ export async function GET(
     where: { id },
     select: { coverImageURL: true },
   });
-  const src = post?.coverImageURL || DEFAULT_COVER;
+  const src = coverUrl(post?.coverImageURL);
   const prefix = "data:image/webp;base64,";
   if (src.startsWith(prefix)) {
     return new Response(Buffer.from(src.slice(prefix.length), "base64"), {

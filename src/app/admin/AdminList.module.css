@@ -1,50 +1,79 @@
 .tools,
-.list a {
+.selection,
+.list li,
+.actions,
+.list label {
   display: flex;
   align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.tools,
+.selection,
+.list li {
   justify-content: space-between;
-  gap: 1rem;
 }
 .tools {
-  flex-wrap: wrap;
   margin-bottom: 1.3rem;
 }
-.tools .add {
+.selection {
+  margin: 1.3rem 0;
+  font-size: 0.92rem;
+}
+.tools .add,
+.actions a,
+.actions button,
+.selection button {
+  border-radius: 0.4rem;
+  padding: 0.48rem 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--web-blue);
+  color: var(--web-blue);
+  background: var(--printed-paper);
+  box-shadow: none;
+}
+.tools .add,
+.actions a:hover {
   background: var(--web-blue);
   color: white;
-  border-radius: 6px;
-  padding: 0.45rem 1rem;
-  text-decoration: none;
 }
-.tools .add:hover {
+.actions button,
+.selection button {
+  border-color: var(--red);
+  color: var(--red);
+}
+.actions button:enabled:hover,
+.selection button:enabled:hover {
   background: var(--red);
-}
-.count,
-.list p {
-  color: #45516b;
-  font-size: 0.9rem;
-}
-.count {
-  margin: 1rem 0;
+  color: white;
+  box-shadow: 2px 2px var(--ink);
 }
 .list li {
   border-top: 1px solid #ccd7e4;
+  padding: 1rem 0.25rem;
 }
-.list a {
-  color: var(--ink);
-  text-decoration: none;
-  padding: 1rem 0.65rem;
-  border-left: 4px solid transparent;
+.list li:has(:checked) {
+  background: #f0f6ff;
+}
+.list label {
+  flex: 1 1 12rem;
+  flex-wrap: nowrap;
+  cursor: pointer;
+  min-width: 0;
+}
+.list input,
+.selection input {
+  flex: none;
+  cursor: pointer;
 }
 .list strong {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
 }
 .list p {
+  color: #45516b;
+  font-size: 0.9rem;
   font-weight: 400;
-}
-.list b {
-  white-space: nowrap;
-  color: var(--web-blue);
 }
 .list span {
   display: inline-block;
@@ -55,15 +84,19 @@
   color: var(--web-blue);
   background: #e6efff;
 }
-.list a:is(:hover, :focus-visible) {
-  border-color: var(--web-red);
-  background: #f3f7ff;
+.actions {
+  margin-left: auto;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .list b {
-    transition: transform 0.2s;
-  }
-  .list a:is(:hover, :focus-visible) b {
-    transform: translateX(4px);
-  }
+.external {
+  border-top: 2px solid #ccd7e4;
+  margin-top: 1.6rem;
+  padding-top: 1rem;
+}
+.external p {
+  font-size: 0.9rem;
+  margin: 0.55rem 0;
+  color: #45516b;
+}
+.external li {
+  padding-block: 0.4rem;
 }

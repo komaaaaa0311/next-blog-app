@@ -2,7 +2,7 @@ import { unstable_cache } from "next/cache";
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "./prisma";
 import { fetchPosts } from "./microcms";
-import { DEFAULT_COVER } from "./cover";
+import { coverUrl } from "./cover";
 import type { Post } from "@/app/_types/Post";
 
 type Row = Omit<Post, "createdAt" | "coverImage"> & {
@@ -13,10 +13,13 @@ type Row = Omit<Post, "createdAt" | "coverImage"> & {
 
 // Keep embedded WebP data and full article bodies out of the index query.
 // A single join also avoids extra database round trips for category labels.
-async function databaseArticles(id?: string): Promise<Post[]> {
+async function databaseArticles(
+  id?: string,
+  includeBody = false,
+): Promise<Post[]> {
   const rows = await prisma.$queryRaw<Row[]>`
  SELECT p.id, p.title, p."createdAt", p."updatedAt",
- ${id ? Prisma.sql`p.content` : Prisma.sql`''`} AS content,
+ ${id || includeBody ? Prisma.sql`p.content` : Prisma.sql`''`} AS content,
  CASE WHEN p."coverImageURL" LIKE 'data:%' THEN NULL ELSE p."coverImageURL" END AS src,
  COALESCE(json_agg(json_build_object('id',c.id,'name',c.name) ORDER BY c.name)
  FILTER (WHERE c.id IS NOT NULL),'[]') AS categories
@@ -29,7 +32,7 @@ async function databaseArticles(id?: string): Promise<Post[]> {
     const url =
       src === null
         ? "/api/posts/" + post.id + "/cover?v=" + updatedAt.getTime()
-        : src || DEFAULT_COVER;
+        : coverUrl(src);
     return {
       ...post,
       createdAt: createdAt.toISOString(),
@@ -40,12 +43,21 @@ async function databaseArticles(id?: string): Promise<Post[]> {
 
 const listDatabaseArticles = unstable_cache(
   () => databaseArticles(),
-  ["blog-index-v1"],
+  ["blog-index-v2"],
   { revalidate: 60, tags: ["blog-index"] },
 );
 
-export async function getArticles(id?: string) {
+const searchableArticles = unstable_cache(
+  () => databaseArticles(undefined, true),
+  ["blog-search"],
+  { revalidate: 60, tags: ["blog-index"] },
+);
+
+export async function getArticles(id?: string, includeBody = false) {
   if (id) {
+    // Local articles use Prisma UUIDs. Avoid a second network trip for CMS IDs.
+    if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id))
+      return fetchPosts(id);
     const local = await databaseArticles(id).catch(() => null);
     if (local?.length) return local;
     const remote = await fetchPosts(id);
@@ -53,8 +65,8 @@ export async function getArticles(id?: string) {
     return remote;
   }
   const results = await Promise.allSettled([
-    listDatabaseArticles(),
-    fetchPosts(undefined, true),
+    includeBody ? searchableArticles() : listDatabaseArticles(),
+    fetchPosts(undefined, !includeBody),
   ]);
   const posts = results.flatMap((r) =>
     r.status === "fulfilled" ? r.value : [],
