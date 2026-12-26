@@ -1,3 +1,5 @@
+import { revalidateTag } from "next/cache";
+import { InvalidPost, readPost } from "@/lib/postInput";
 import { prisma } from "@/lib/prisma";
 
 type Context = RouteContext<"/api/admin/posts/[id]">;
@@ -6,6 +8,7 @@ export async function DELETE(_: Request, { params }: Context) {
   const { id } = await params;
   try {
     const post = await prisma.post.delete({ where: { id } });
+    revalidateTag("blog-index", { expire: 0 });
     return Response.json({ msg: `「${post.title}」を削除しました。` });
   } catch (error) {
     console.error(error);
@@ -19,32 +22,29 @@ export async function DELETE(_: Request, { params }: Context) {
 export async function PUT(req: Request, { params }: Context) {
   const { id } = await params;
   try {
-    const { title, content, coverImageURL, categoryIds } = await req.json();
-    if (
-      ![title, content, coverImageURL].every((v) => typeof v === "string") ||
-      !Array.isArray(categoryIds) ||
-      !categoryIds.every((v) => typeof v === "string") ||
-      new Set(categoryIds).size !== categoryIds.length
-    ) {
-      return Response.json(
-        { error: "投稿データの形式が不正です" },
-        { status: 400 },
-      );
-    }
+    const { title, content, categoryIds, coverImageURL, keepCover } =
+      await readPost(req);
     const post = await prisma.post.update({
       where: { id },
       data: {
         title,
         content,
-        coverImageURL,
+        coverImageURL: keepCover ? undefined : coverImageURL,
         categories: {
           deleteMany: {},
           create: categoryIds.map((categoryId) => ({ categoryId })),
         },
       },
     });
-    return Response.json(post);
+    revalidateTag("blog-index", { expire: 0 });
+    return Response.json(
+      req.headers.get("content-type")?.startsWith("multipart/")
+        ? { id: post.id }
+        : post,
+    );
   } catch (error) {
+    if (error instanceof InvalidPost)
+      return Response.json({ error: error.message }, { status: 400 });
     console.error(error);
     return Response.json(
       { error: "投稿記事の変更に失敗しました" },

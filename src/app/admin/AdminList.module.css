@@ -1,0 +1,69 @@
+.tools,
+.list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.tools {
+  flex-wrap: wrap;
+  margin-bottom: 1.3rem;
+}
+.tools .add {
+  background: var(--web-blue);
+  color: white;
+  border-radius: 6px;
+  padding: 0.45rem 1rem;
+  text-decoration: none;
+}
+.tools .add:hover {
+  background: var(--red);
+}
+.count,
+.list p {
+  color: #45516b;
+  font-size: 0.9rem;
+}
+.count {
+  margin: 1rem 0;
+}
+.list li {
+  border-top: 1px solid #ccd7e4;
+}
+.list a {
+  color: var(--ink);
+  text-decoration: none;
+  padding: 1rem 0.65rem;
+  border-left: 4px solid transparent;
+}
+.list strong {
+  font-size: 1.15rem;
+}
+.list p {
+  font-weight: 400;
+}
+.list b {
+  white-space: nowrap;
+  color: var(--web-blue);
+}
+.list span {
+  display: inline-block;
+  font-size: 0.82rem;
+  padding: 0.1rem 0.55rem;
+  margin: 0.35rem 0.3rem 0 0;
+  border-radius: 1rem;
+  color: var(--web-blue);
+  background: #e6efff;
+}
+.list a:is(:hover, :focus-visible) {
+  border-color: var(--web-red);
+  background: #f3f7ff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .list b {
+    transition: transform 0.2s;
+  }
+  .list a:is(:hover, :focus-visible) b {
+    transform: translateX(4px);
+  }
+}

@@ -1,0 +1,58 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--web-blue);
+}
+.sky {
+  position: absolute;
+  inset: -6%;
+  background: linear-gradient(
+    128deg,
+    var(--web-red) 12%,
+    #ad1230 32%,
+    #101f42 32.1% 32.6%,
+    var(--web-blue) 32.7%,
+    #09295f 100%
+  );
+}
+.web {
+  position: absolute;
+  top: -2%;
+  left: -1%;
+  width: min(38vw, 34rem);
+  aspect-ratio: 1;
+  background: url("/images/web.svg") no-repeat center/contain;
+  opacity: 0.32;
+}
+.web + .web {
+  inset: auto -1% -2% auto;
+  rotate: 180deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .web {
+    animation: web-sway 12s ease-in-out infinite alternate;
+  }
+  .web + .web {
+    animation-delay: -6s;
+  }
+  .sky {
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+}
+@keyframes web-sway {
+  to {
+    transform: scale(1.09) rotate(4deg);
+    opacity: 0.48;
+  }
+}
+@keyframes drift {
+  from {
+    translate: -4% 3%;
+  }
+  to {
+    translate: 3% -2%;
+  }
+}

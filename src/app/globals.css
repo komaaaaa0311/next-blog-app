@@ -1,27 +1,165 @@
 @import "tailwindcss";
-@layer components {
+
+:root {
+  --ink: #14253a;
+  --paper: #fffefb;
+  --accent: #ffce4e;
+  --red: #bf1632;
+  --blue: var(--web-blue);
+  --web-red: #da1938;
+  --web-blue: #104da5;
+  --teal: #14488c;
+  --spring: cubic-bezier(0.18, 1.65, 0.45, 1);
+  --shadow: 3px 4px var(--ink);
+  --dots: radial-gradient(#10101a22 1.1px, transparent 1.3px) 0 0 / 6px 6px;
+  --rays: repeating-conic-gradient(
+    from 6deg,
+    #ffffff40 0deg 6deg,
+    transparent 6deg 15deg
+  );
+  --stroke: clamp(2px, 0.25vw, 3px);
+  --outline: var(--stroke) solid var(--ink);
+  --page-width: 72rem;
+  --gutter: clamp(12px, 2vw, 28px);
+}
+
+body {
+  isolation: isolate;
+  background: var(--web-blue);
+  line-height: 1.75;
+  min-height: 100vh;
+  display: flow-root;
+  color: var(--ink);
+  font-family: system-ui, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+:focus-visible {
+  outline: 3px solid #1347a9;
+  outline-offset: 3px;
+}
+
+.site-content {
+  width: min(calc(100% - 2 * var(--gutter)), 42rem);
+  margin: 0 auto 4rem;
+}
+.site-content:has(> .comic-page) {
+  width: min(calc(100% - 2 * var(--gutter)), var(--page-width));
+}
+h1,
+h2,
+legend,
+.amecomi-button {
+  font-family: "Zen Kaku Gothic New", system-ui, sans-serif;
+}
+.comic-page {
+  overflow-wrap: anywhere;
+}
+.comic-page :is(h1, h2) {
+  font-weight: 700;
+  line-height: 1.25;
+}
+.comic-page button {
+  cursor: pointer;
+}
+
+.amecomi-button {
+  display: inline-block;
+  margin: 0.4rem 0.75rem 0.75rem;
+  padding: 0.55em 1.25em;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 1000;
+  background: var(--red);
+  color: white;
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow);
+  transform: skew(-10deg);
+  transition:
+    box-shadow 0.12s,
+    translate 0.12s;
+}
+.amecomi-button:hover {
+  translate: -2px -2px;
+  box-shadow: 5px 6px var(--ink);
+}
+.amecomi-button:active {
+  translate: 5px 6px;
+  box-shadow: none;
+}
+
+/* A reflected streak travels across primary actions. */
+@media (prefers-reduced-motion: no-preference) {
+  .amecomi-button,
+  .comic-panel button {
+    position: relative;
+    overflow: hidden;
+    vertical-align: middle;
+  }
+  .amecomi-button::after,
+  .comic-panel button::after {
+    content: "";
+    position: absolute;
+    inset: -25% auto -25% -55%;
+    width: 38%;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #ffffffbf, transparent);
+    transform: skew(-22deg);
+  }
+  .amecomi-button:is(:hover, :focus-visible)::after,
+  .comic-panel button:enabled:is(:hover, :focus-visible)::after {
+    animation: ink-glint 0.55s ease-out;
+  }
+}
+@keyframes ink-glint {
+  to {
+    left: 120%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
   .amecomi-button {
-    /*レイアウト*/
-    @apply inline-block px-4 py-2;
-    @apply border-2 border-black;
-    /*背景*/
-    @apply rounded-lg bg-[#FFD600];
-    /*文字*/
-    @apply font-black text-black;
-    /*影*/
-    @apply shadow-[5px_5px_0_black];
-    /*アニメーション*/
-    @apply transition-all;
-    @apply duration-100;
+    transition: none;
   }
-  .amecomi-button:hover {
-    @apply -translate-x-[2px];
-    @apply -translate-y-[2px];
-    @apply shadow-[7px_10px_0px_black];
+}
+
+/* Keep the page readable while content arrives. */
+.loading-panel {
+  text-align: center;
+  font-weight: bold;
+}
+.loading-panel::before {
+  content: "";
+  display: inline-block;
+  width: 1.1em;
+  aspect-ratio: 1;
+  vertical-align: -0.16em;
+  margin-right: 0.6rem;
+  border-radius: 50%;
+  border: 3px solid var(--web-blue);
+  border-top-color: var(--web-red);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loading-panel::before {
+    animation: turn 0.8s linear infinite;
   }
-  .amecomi-button:active {
-    @apply translate-x-[5px];
-    @apply translate-y-[5px];
-    @apply shadow-none;
+  .site-content > main {
+    animation: panel-in 0.26s ease-out;
+  }
+  .comic-panel > h1,
+  .comic-page h1 {
+    animation: caption-in 0.34s var(--spring);
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0.65;
+    translate: 0 7px;
+  }
+}
+@keyframes caption-in {
+  from {
+    translate: -9px 0;
   }
 }

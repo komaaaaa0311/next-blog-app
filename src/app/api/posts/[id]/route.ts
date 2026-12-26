@@ -1,14 +1,20 @@
 import { prisma } from "@/lib/prisma";
 
 export async function GET(
-  _: Request,
+  request: Request,
   { params }: RouteContext<"/api/posts/[id]">,
 ) {
   const { id } = await params;
   try {
     const post = await prisma.post.findUnique({
       where: { id },
-      include: {
+      select: {
+        id: true,
+        title: true,
+        content: true,
+        createdAt: true,
+        updatedAt: true,
+        coverImageURL: new URL(request.url).searchParams.get("editor") !== "1",
         categories: {
           select: { category: { select: { id: true, name: true } } },
         },

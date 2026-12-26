@@ -55,8 +55,8 @@ const Page: React.FC = () => {
   };
 
   return (
-    <main>
-      <div className="mb-2 text-2xl font-bold">ログイン</div>
+    <main className="comic-panel login-panel">
+      <h1>ログイン</h1>
       <ValidationAlert msg={loginError} />
       <form
         onSubmit={handleSubmit}

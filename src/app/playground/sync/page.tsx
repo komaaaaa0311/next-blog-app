@@ -28,10 +28,8 @@ const Page: React.FC = () => {
   };
 
   return (
-    <main>
-      <div className="mb-5 text-2xl font-bold">
-        同期処理を理解するための実験1
-      </div>
+    <main className="comic-panel">
+      <h1>同期処理を理解するための実験1</h1>
       <div className="space-y-3">
         <button
           type="button"

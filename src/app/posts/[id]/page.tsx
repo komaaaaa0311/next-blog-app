@@ -1,4 +1,4 @@
-import { fetchPosts } from "@/lib/microcms";
+import { getArticles } from "@/lib/articles";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,10 +6,10 @@ import DOMPurify from "isomorphic-dompurify";
 
 export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
   const { id } = await params;
-  const posts = await fetchPosts(id).catch(() => null);
+  const posts = await getArticles(id).catch(() => null);
   if (!posts)
     return (
-      <main>
+      <main className="comic-panel">
         記事を取得できませんでした。
         <Link className="underline" href="/">
           一覧に戻る
@@ -36,7 +36,7 @@ export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
     ],
   });
   return (
-    <main>
+    <main className="comic-panel">
       <Link className="text-sm text-sky-800 hover:underline" href="/">
         ← 記事一覧
       </Link>
@@ -60,14 +60,17 @@ export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
             ))}
           </div>
         </header>
-        <Image
-          src={image.url}
-          alt=""
-          width={image.width}
-          height={image.height}
-          preload
-          className="w-full rounded-xl"
-        />
+        {image?.url && (
+          <Image
+            src={image.url}
+            unoptimized
+            alt=""
+            width={image.width}
+            height={image.height}
+            preload
+            className="h-auto w-full rounded-xl"
+          />
+        )}
         <div
           className="space-y-4 leading-8 wrap-anywhere [&_h2]:text-xl [&_h2]:font-bold [&_ul]:list-inside [&_ul]:list-disc"
           dangerouslySetInnerHTML={{ __html: html }}

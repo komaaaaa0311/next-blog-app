@@ -171,8 +171,8 @@ const Page: React.FC = () => {
   }
 
   return (
-    <main>
-      <div className="mb-4 text-2xl font-bold">カテゴリの編集・削除</div>
+    <main className="comic-panel">
+      <h1>カテゴリの編集・削除</h1>
 
       <form
         onSubmit={handleSubmit}
@@ -232,7 +232,7 @@ const Page: React.FC = () => {
             type="button"
             className={cn(
               "rounded-md px-5 py-1 font-bold",
-              "bg-red-500 text-white hover:bg-red-600",
+              "danger",
             )}
             onClick={handleDelete}
           >
@@ -241,7 +241,7 @@ const Page: React.FC = () => {
         </div>
       </form>
 
-      <div className="mb-2 text-2xl font-bold">既存のカテゴリの一覧</div>
+      <h2>既存のカテゴリの一覧</h2>
       {categories.length === 0 ? (
         <div className="text-gray-500">
           （カテゴリは1個も作成されていません）

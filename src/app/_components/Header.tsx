@@ -1,56 +1,49 @@
 "use client";
-import { cn } from "cn";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faFish, faUser } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
-import { supabase } from "@/utils/supabase"; // ◀ 追加
-import { useAuth } from "@/app/_hooks/useAuth"; // ◀ 追加
-import { useRouter } from "next/navigation"; // ◀ 追加
+import { usePathname, useRouter } from "next/navigation";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faMagnifyingGlass, faSpider } from "@fortawesome/free-solid-svg-icons";
+import { supabase } from "@/utils/supabase";
+import { useAuth } from "@/app/_hooks/useAuth";
+import styles from "./Header.module.css";
 
-const Header: React.FC = () => {
-  // ▼ 追加
+export default function Header() {
+  const path = usePathname();
   const router = useRouter();
-  const { isLoading, session } = useAuth();
-  const logout = async () => {
+  const { session, isLoading } = useAuth();
+  async function logout() {
     await supabase?.auth.signOut();
     router.replace("/");
-  };
-  // ▲ 追加
-
+  }
   return (
-    <header>
-      <div className="bg-slate-800 py-2">
-        <div
-          className={cn(
-            "mx-4 max-w-2xl md:mx-auto",
-            "flex flex-wrap items-center justify-between gap-2",
-            "text-lg font-bold text-white",
-          )}
+    <header className={styles.header}>
+      <Link className={styles.brand} href="/">
+        <FontAwesomeIcon icon={faSpider} /> KOMA’S BLOG
+      </Link>
+      <nav aria-label="メインメニュー">
+        <Link href="/" aria-current={path === "/" ? "page" : undefined}>
+          HOME
+        </Link>
+        <Link
+          href="/about"
+          aria-current={path === "/about" ? "page" : undefined}
         >
-          <div>
-            <Link href="/">
-              <FontAwesomeIcon icon={faFish} className="mr-1" />
-              koma&apos;s blog
-            </Link>
-          </div>
-          <nav aria-label="メインメニュー" className="flex flex-wrap gap-3">
-            {/* ▼ 追加 */}
-            {!isLoading &&
-              (session ? (
-                <button onClick={logout}>Logout</button>
-              ) : (
-                <Link href="/login">Login</Link>
-              ))}
-            {/* ▲ 追加 */}
-            <Link href="/about">
-              <FontAwesomeIcon icon={faUser} className="mr-1" />
-              About
-            </Link>
-          </nav>
-        </div>
-      </div>
+          ABOUT
+        </Link>
+        <Link href="/#search" aria-label="記事を検索">
+          <FontAwesomeIcon icon={faMagnifyingGlass} />
+        </Link>
+
+        {!isLoading &&
+          (session ? (
+            <>
+              <Link href="/admin">Admin</Link>
+              <button onClick={logout}>Logout</button>
+            </>
+          ) : (
+            <Link href="/login">Login</Link>
+          ))}
+      </nav>
     </header>
   );
-};
-
-export default Header;
+}

@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { NextResponse, NextRequest } from "next/server";
 import { Category } from "@/generated/prisma/client";
@@ -21,6 +22,7 @@ export const PUT = async (req: NextRequest, routeParams: RouteParams) => {
       where: { id },
       data: { name },
     });
+    revalidateTag("blog-index", { expire: 0 });
     return NextResponse.json(category);
   } catch (error) {
     console.error(error);
@@ -36,6 +38,7 @@ export const DELETE = async (req: NextRequest, routeParams: RouteParams) => {
   try {
     const { id } = await routeParams.params;
     const category: Category = await prisma.category.delete({ where: { id } });
+    revalidateTag("blog-index", { expire: 0 });
     return NextResponse.json({ msg: `「${category.name}」を削除しました。` });
   } catch (error) {
     console.error(error);

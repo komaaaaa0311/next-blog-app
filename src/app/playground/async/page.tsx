@@ -26,10 +26,8 @@ const Page: React.FC = () => {
     console.log("関数 asyncProcess の最後に到達");
   };
   return (
-    <main>
-      <div className="mb-5 text-2xl font-bold">
-        非同期処理を理解するための実験1
-      </div>
+    <main className="comic-panel">
+      <h1>非同期処理を理解するための実験1</h1>
       <div className="space-y-3">
         <button
           type="button"

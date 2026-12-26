@@ -1,0 +1,282 @@
+.sheet {
+  --gap: clamp(8px, 1vw, 14px);
+  --slant: clamp(32px, 5vw, 60px);
+  counter-reset: panel;
+  display: grid;
+  gap: var(--gap);
+  padding: clamp(1rem, 3vw, 2.5rem) clamp(6px, 1vw, 14px);
+  background: var(--paper);
+  border: var(--outline);
+  box-shadow: var(--shadow);
+}
+/* Rows share a baseline. Only the frames tilt; the text stays upright. */
+.sheet > div {
+  display: grid;
+  position: relative;
+  transform: skewY(-1.6deg);
+}
+.panel,
+.intro,
+.work,
+.goal {
+  border: var(--outline);
+  background: var(--paper);
+}
+.panel {
+  counter-increment: panel;
+  min-width: 0;
+}
+.copy {
+  padding: clamp(1rem, 2.6vw, 2rem);
+  line-height: 1.9;
+  font-weight: 600;
+  transform: skewY(1.6deg);
+}
+.copy h2 {
+  letter-spacing: 0.015em;
+  display: flex;
+  gap: 0.55em;
+  align-items: center;
+  margin-bottom: 0.55em;
+  font-size: clamp(1.1rem, 2.75vw, 2.1rem);
+}
+.copy h2::before {
+  text-shadow: none;
+  box-shadow: 2px 2px var(--ink);
+  content: counter(panel, decimal-leading-zero);
+  background: var(--web-blue);
+  color: white;
+  border: 3px solid var(--ink);
+  padding: 0 0.36em;
+  transform: skew(-16deg);
+  font-family: Arial, sans-serif;
+  -webkit-text-stroke: 1px;
+}
+.art {
+  display: grid;
+  place-items: center;
+  background: var(--dots), var(--panel-color, #719fd5);
+  overflow: hidden;
+  font-size: clamp(4rem, 8vw, 7rem);
+}
+.art svg {
+  color: white;
+  stroke: var(--ink);
+  stroke-width: 28;
+  paint-order: stroke fill;
+  filter: drop-shadow(5px 6px var(--ink));
+}
+.hobbies .panel:first-child,
+.work {
+  --panel-color: var(--blue);
+}
+.hobbies .panel:last-child,
+.intro {
+  --panel-color: var(--red);
+}
+.goal {
+  background: var(--dots), #e1ecff;
+}
+.goal .panel {
+  background: transparent;
+}
+.goal a {
+  color: white;
+  background: var(--red);
+  border-color: var(--ink);
+}
+.art img {
+  height: clamp(240px, 29vw, 340px);
+  width: auto;
+  object-fit: contain;
+}
+.intro,
+.work,
+.goal {
+  align-items: center;
+  overflow: hidden;
+}
+.intro .panel,
+.work .panel,
+.goal .panel {
+  border: 0;
+}
+.intro {
+  grid-template-columns: 46% 1fr;
+}
+.intro .art,
+.work .art {
+  align-self: stretch;
+  transform: skewX(-14deg);
+  border-right: var(--outline);
+  margin-left: calc(-1 * var(--slant));
+  padding-left: var(--slant);
+}
+.intro img,
+.work svg {
+  transform: skewX(14deg) skewY(1.6deg);
+}
+.intro .copy {
+  padding-left: var(--slant);
+}
+.pair,
+.hobbies {
+  gap: var(--gap);
+  overflow: hidden;
+}
+.pair {
+  grid-template-columns: 1.45fr 1fr;
+}
+/* Overscan the outer edges so adjacent panels share parallel diagonals. */
+.pair .panel,
+.hobbies .panel {
+  transform: skewX(-10deg);
+}
+.pair .copy,
+.hobbies .copy {
+  transform: skewX(10deg) skewY(1.6deg);
+  padding-inline: clamp(26px, 4vw, 48px);
+}
+.pair .panel:first-child,
+.hobbies .panel:first-child {
+  margin-left: calc(-1 * var(--slant));
+  padding-left: var(--slant);
+}
+.pair .panel:last-child,
+.hobbies .panel:last-child {
+  margin-right: calc(-1 * var(--slant));
+  padding-right: var(--slant);
+}
+.pair::after,
+.hobbies::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-inline: var(--outline);
+  pointer-events: none;
+}
+.hobbies {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.hobbies .art {
+  height: clamp(120px, 16vw, 190px);
+  border-bottom: var(--outline);
+}
+.hobbies svg {
+  transform: skewX(10deg);
+}
+.hobbies .copy {
+  padding: 1rem 2rem 2rem;
+}
+.hobbies h2 {
+  font-size: clamp(1.1rem, 2.3vw, 1.75rem);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+.tags li {
+  font-size: 0.85rem;
+  padding: 0 0.5em;
+  border: 2px solid;
+  border-radius: 5px;
+}
+.work,
+.goal {
+  grid-template-columns: 60% 1fr;
+  min-height: 12rem;
+}
+.work .art {
+  margin: 0 calc(-1 * var(--slant)) 0 0;
+  padding: 0 var(--slant) 0 0;
+  border: none;
+  border-left: var(--outline);
+}
+.goal a {
+  justify-self: center;
+}
+@media (max-width: 900px) {
+  .sheet {
+    padding-top: 1rem;
+  }
+  .sheet > div {
+    grid-template-columns: 1fr;
+    transform: none;
+    gap: var(--gap);
+  }
+  .sheet .copy,
+  .sheet .panel,
+  .sheet .art,
+  .sheet .art :is(img, svg) {
+    transform: none;
+  }
+  .sheet .panel:first-child,
+  .sheet .panel:last-child,
+  .sheet .art {
+    margin: 0;
+    padding: 0;
+  }
+  .sheet .copy {
+    padding: 1.25rem;
+  }
+  .pair::after,
+  .hobbies::after {
+    display: none;
+  }
+  .intro .art,
+  .work .art {
+    min-height: 8rem;
+    border: 0;
+    border-bottom: var(--outline);
+  }
+  .work .art {
+    grid-row: 1;
+  }
+  .goal a {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.tags li:hover {
+  background: var(--accent);
+}
+.panel:hover h2::before {
+  background: var(--red);
+  color: white;
+  border-color: var(--ink);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .art :is(img, svg),
+  .tags li,
+  .copy h2::before {
+    transition:
+      scale 0.35s var(--spring),
+      rotate 0.35s var(--spring),
+      translate 0.3s var(--spring),
+      background-color 0.18s;
+  }
+  .panel:hover h2::before {
+    rotate: -7deg;
+    scale: 1.1;
+  }
+  .tags li:hover {
+    translate: 0 -4px;
+    rotate: -4deg;
+    box-shadow: 2px 2px var(--ink);
+  }
+  .intro:hover img {
+    scale: 1.08;
+    rotate: 3deg;
+  }
+  .hobbies .panel:hover svg,
+  .work:hover svg {
+    scale: 1.16;
+    rotate: -10deg;
+  }
+  .hobbies .panel:last-child:hover svg {
+    rotate: 1turn;
+    transition-duration: 0.7s;
+  }
+}

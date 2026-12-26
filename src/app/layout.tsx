@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
+
+import "@fontsource/zen-kaku-gothic-new/700.css";
+import "@fontsource/barlow-condensed/latin-800-italic.css";
 import "./globals.css";
+import "./inside.css";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
 config.autoAddCss = false;
 import Header from "@/app/_components/Header";
+import ComicBackdrop from "@/app/_components/ComicBackdrop";
 
 export const metadata: Metadata = {
-  title: "NextBlogApp",
-  description: "Built to learn Next.js and modern web development.",
+  title: "KOMA’S BLOG",
+  description: "KomaのWeb開発ブログ",
 };
 
 type Props = {
@@ -19,8 +24,9 @@ const RootLayout: React.FC<Props> = (props) => {
   return (
     <html lang="ja">
       <body>
+        <ComicBackdrop />
         <Header />
-        <div className="mx-4 mt-2 max-w-2xl md:mx-auto">{children}</div>
+        <div className="site-content">{children}</div>
       </body>
     </html>
   );

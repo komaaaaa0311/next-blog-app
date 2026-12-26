@@ -120,8 +120,8 @@ const Page: React.FC = () => {
 
   // カテゴリ取得完了後の画面
   return (
-    <main>
-      <div className="mb-4 text-2xl font-bold">カテゴリの新規作成</div>
+    <main className="comic-panel">
+      <h1>カテゴリの新規作成</h1>
 
       {isSubmitting && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
@@ -184,7 +184,7 @@ const Page: React.FC = () => {
         </div>
       </form>
 
-      <div className="mb-2 text-2xl font-bold">作成されたカテゴリの一覧</div>
+      <h2>作成されたカテゴリの一覧</h2>
       {categories.length === 0 ? (
         <div className="text-gray-500">
           （カテゴリは1個も作成されていません）

@@ -29,8 +29,8 @@ const Page: React.FC = () => {
   }, [code]);
 
   return (
-    <main>
-      <div className="mb-5 text-2xl font-bold">{`郵便番号 ${code} の検索`}</div>
+    <main className="comic-panel">
+      <h1>{`郵便番号 ${code} の検索`}</h1>
       <div className="space-y-3">
         <div>実行結果</div>
         <pre className="overflow-x-auto rounded-md bg-green-100 p-3 text-sm">

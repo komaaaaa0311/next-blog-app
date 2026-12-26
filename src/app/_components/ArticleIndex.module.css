@@ -1,0 +1,328 @@
+.hero {
+  background: linear-gradient(135deg, #fff 55%, #e5efff);
+  box-shadow: var(--shadow);
+  position: relative;
+  display: grid;
+  grid-template-columns: 56% 1fr;
+  border: var(--outline);
+  min-height: clamp(320px, 40vw, 460px);
+}
+.cover {
+  position: relative;
+  background:
+    radial-gradient(#aaa 1px, transparent 1px) 0 0 / 6px 6px,
+    #eee;
+}
+.cover img {
+  object-fit: cover;
+}
+.hero .cover {
+  position: absolute;
+  inset: 0 39% 0 0;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
+}
+.hero .cover::before,
+.hero .cover img {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ddd;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--stroke)) 0,
+    calc(78% - var(--stroke)) 100%,
+    0 100%
+  );
+}
+.intro {
+  grid-column: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1rem;
+  padding: 8% 7%;
+  flex-direction: column;
+  min-width: 0;
+}
+.intro strong {
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  border-left: 5px solid var(--red);
+  padding-left: 0.7rem;
+  color: var(--red);
+  font-weight: 700;
+}
+.intro h2 {
+  font-size: clamp(1.65rem, 3.3vw, 2.7rem);
+  line-height: 1.4;
+}
+.intro time {
+  color: #45516b;
+  font-weight: 700;
+}
+.archive {
+  margin-top: 1.5rem;
+  border: var(--outline);
+  box-shadow: var(--shadow);
+  padding: clamp(12px, 3vw, 36px);
+  background: var(--paper);
+}
+.toolbar,
+.toolbar label,
+.meta,
+.pages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.toolbar {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  font-weight: 900;
+}
+.toolbar h1 {
+  font-size: 1.6em;
+  box-shadow: inset 0 -0.14em #ed4b5d;
+}
+.toolbar label {
+  background: white;
+  box-shadow: 3px 3px var(--ink);
+  margin-left: auto;
+  border: 2px solid;
+  border-radius: 6px;
+  padding: 0.25em 0.6em;
+  flex-wrap: nowrap;
+}
+.toolbar input {
+  width: 10em;
+  min-width: 0;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.5rem 0;
+}
+.filters button,
+.pages button {
+  padding: 0.35rem 1rem;
+  font-size: 0.98rem;
+  background: #eef4f6;
+  border: 1px solid #c7d5dd;
+  border-radius: 2rem;
+  font-weight: 700;
+}
+.filters button:is(:hover, [aria-pressed="true"]),
+.pages button:is(:hover, [aria-current]) {
+  background: var(--web-blue);
+  color: white;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+.card {
+  background: white;
+  box-shadow: 2px 3px var(--ink);
+  border: 2px solid;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.card:hover {
+  translate: -2px -2px;
+  box-shadow: 6px 6px var(--red);
+}
+.card .cover {
+  border-bottom: 3px solid;
+  aspect-ratio: 2.1;
+}
+.meta {
+  margin: 1rem 5% 0.5rem;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+.meta span {
+  background: #e7efff;
+  color: var(--teal);
+  border: 0;
+  border-radius: 5px;
+  padding: 0 0.6em;
+}
+.card h2 {
+  margin: 0 5% 1rem;
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+}
+.pages {
+  justify-content: center;
+  margin-top: 2rem;
+}
+.pages button {
+  border: 2px solid;
+  border-radius: 6px;
+  min-width: 2.6rem;
+}
+@media (max-width: 680px) {
+  .grid,
+  .hero {
+    display: block;
+  }
+  .card {
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .hero .cover {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 2;
+    clip-path: none;
+    border-bottom: var(--outline);
+  }
+  .hero .cover img,
+  .hero .cover::before {
+    clip-path: none;
+  }
+  .intro strong,
+  .intro time {
+    margin-left: 0;
+  }
+  .intro {
+    padding: 1rem;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .toolbar label,
+  .toolbar input {
+    width: 100%;
+  }
+  .archive {
+    padding-top: 1.5rem;
+  }
+  .filters {
+    margin: 1rem 0;
+  }
+}
+
+/* The thread and spider share the same pivot at the top of the cover. */
+.hero {
+  overflow: hidden;
+}
+.spider {
+  position: absolute;
+  left: 9%;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+  transform-origin: top;
+  color: #ed2547;
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  filter: drop-shadow(2px 3px 0 var(--ink));
+}
+.spider::before {
+  content: "";
+  width: 2px;
+  height: clamp(26px, 4vw, 54px);
+  background: white;
+}
+.spider svg {
+  stroke: white;
+  stroke-width: 24;
+  paint-order: stroke fill;
+}
+
+.cover {
+  overflow: hidden;
+}
+.toolbar label:focus-within {
+  box-shadow: 5px 5px var(--teal);
+}
+.card:is(:hover, :focus-visible) h2 {
+  color: var(--teal);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spider {
+    animation: swing 5s ease-in-out infinite alternate;
+  }
+
+  .card,
+  .filters button,
+  .pages button,
+  .toolbar svg,
+  .intro strong {
+    transition:
+      translate 0.2s,
+      rotate 0.2s,
+      box-shadow 0.2s;
+  }
+  .card img {
+    transition: scale 0.4s ease-out;
+  }
+  .card:is(:hover, :focus-visible) {
+    rotate: -1.2deg;
+    translate: 0 -5px;
+  }
+  .card:is(:hover, :focus-visible) img {
+    scale: 1.08;
+  }
+
+  .toolbar label:is(:hover, :focus-within) svg {
+    rotate: -20deg;
+    scale: 1.18;
+  }
+  .filters button:is(:hover, :focus-visible),
+  .pages button:is(:hover, :focus-visible) {
+    translate: 0 -4px;
+    box-shadow: 0 4px var(--teal);
+  }
+}
+@keyframes swing {
+  from {
+    rotate: -12deg;
+  }
+  to {
+    rotate: 14deg;
+  }
+}
+@media (max-width: 680px) {
+  .spider {
+    left: 12%;
+  }
+}
+
+.hero::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: clamp(4rem, 11vw, 9rem);
+  aspect-ratio: 1;
+  background: url("/images/web.svg") no-repeat center/contain;
+  transform: scaleX(-1);
+  filter: brightness(0.45);
+  opacity: 0.22;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: card-in 0.32s ease-out backwards;
+  }
+  .card:nth-child(even) {
+    animation-delay: 0.07s;
+  }
+  .filters button[aria-pressed="true"] {
+    animation: select-tag 0.24s ease-out;
+  }
+}
+@keyframes card-in {
+  from {
+    opacity: 0.5;
+    transform: translateY(8px);
+  }
+}
+@keyframes select-tag {
+  50% {
+    transform: scale(1.045);
+  }
+}

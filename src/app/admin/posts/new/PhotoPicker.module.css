@@ -1,0 +1,53 @@
+.picker {
+  min-width: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.picker legend {
+  font-weight: 800;
+  margin-bottom: 0.65rem;
+}
+.picker legend span {
+  color: var(--blue);
+  font-size: 0.85rem;
+}
+.picker img {
+  width: 100%;
+  height: clamp(140px, 32vw, 245px);
+  object-fit: cover;
+  border-radius: 8px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 0.4rem 0;
+}
+.select {
+  position: relative;
+  border: 2px solid var(--ink);
+  padding: 0.55rem 1rem;
+  background: #eef7ff;
+  cursor: pointer;
+  overflow: hidden;
+}
+.select input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.select:focus-within,
+.select:hover {
+  background: var(--accent);
+}
+.picker p {
+  font-size: 0.9rem;
+  color: #45516b;
+}
+.picker p[role="alert"] {
+  color: var(--red);
+  font-weight: bold;
+}
