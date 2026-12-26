@@ -12,6 +12,7 @@ const main = async () => {
   const c2 = await prisma.category.create({ data: { name: "カテゴリ2" } });
   const c3 = await prisma.category.create({ data: { name: "カテゴリ3" } });
 
+  const c4 = await prisma.category.create({ data: { name: "カテゴリ4" } });
   // 投稿記事データの作成  (テーブルに対するレコードの挿入)
   const p1 = await prisma.post.create({
     data: {
@@ -37,6 +38,25 @@ const main = async () => {
     },
   });
 
+  await prisma.post.create({
+    data: {
+      title: "投稿3",
+      content: "投稿3の本文。",
+      coverImageURL:
+        "https://w1980.blob.core.windows.net/pg3/cover-img-red.jpg",
+      categories: {
+        create: [c1, c3, c4].map((category) => ({ categoryId: category.id })),
+      },
+    },
+  });
+  await prisma.post.create({
+    data: {
+      title: "投稿4",
+      content: "投稿4の本文。",
+      coverImageURL:
+        "https://w1980.blob.core.windows.net/pg3/cover-img-green.jpg",
+    },
+  });
   console.log(JSON.stringify(p1, null, 2));
   console.log(JSON.stringify(p2, null, 2));
 };

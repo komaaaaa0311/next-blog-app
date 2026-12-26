@@ -5,10 +5,20 @@ import { NextResponse } from "next/server";
 export const GET = async () => {
   try {
     const categories = await prisma.category.findMany({
+      select: {
+        id: true,
+        name: true,
+        _count: {
+          select: {
+            posts: true,
+          },
+        },
+      },
       orderBy: {
-        createdAt: "desc", // 降順 (新しい順)
+        createdAt: "desc",
       },
     });
+    console.log("カテゴリ取得件数", categories.length);
     return NextResponse.json(categories);
   } catch (error) {
     console.error(error);

@@ -1,76 +1,78 @@
-"use client";
-import { useState, useEffect } from "react";
-import { useParams } from "next/navigation"; // ◀ 注目
-
-import type { Post } from "@/app/_types/Post";
-import dummyPosts from "@/app/_mocks/dummyPosts";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSpinner } from "@fortawesome/free-solid-svg-icons";
+import { fetchPosts } from "@/lib/microcms";
 import Image from "next/image";
-
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import DOMPurify from "isomorphic-dompurify";
 
-// 投稿記事の詳細表示 /posts/[id]
-const Page: React.FC = () => {
-  const [post, setPost] = useState<Post | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-
-  // 動的ルートパラメータから 記事id を取得 （URL:/posts/[id]）
-  const { id } = useParams() as { id: string };
-
-  // コンポーネントが読み込まれたときに「1回だけ」実行する処理
-  useEffect(() => {
-    // 本来はウェブAPIを叩いてデータを取得するが、まずはモックデータを使用
-    // (ネットからのデータ取得をシミュレートして１秒後にデータをセットする)
-    const timer = setTimeout(() => {
-      console.log("ウェブAPIからデータを取得しました (虚言)");
-      // dummyPosts から id に一致する投稿を取得してセット
-      setPost(dummyPosts.find((post) => post.id === id) || null);
-      setIsLoading(false);
-    }, 1000);
-
-    // データ取得の途中でページ遷移したときにタイマーを解除する処理
-    return () => clearTimeout(timer);
-  }, [id]);
-
-  // 投稿データの取得中は「Loading...」を表示
-  if (isLoading) {
+export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
+  const { id } = await params;
+  const posts = await fetchPosts(id).catch(() => null);
+  if (!posts)
     return (
-      <div className="text-gray-500">
-        <FontAwesomeIcon icon={faSpinner} className="mr-1 animate-spin" />
-        Loading...
-      </div>
+      <main>
+        記事を取得できませんでした。
+        <Link className="underline" href="/">
+          一覧に戻る
+        </Link>
+      </main>
     );
-  }
-
-  // 投稿データが取得できなかったらエラーメッセージを表示
-  if (!post) {
-    return <div>指定idの投稿の取得に失敗しました。</div>;
-  }
-
-  // HTMLコンテンツのサニタイズ
-  const safeHTML = DOMPurify.sanitize(post.content, {
-    ALLOWED_TAGS: ["b", "strong", "i", "em", "u", "br"],
+  const [post] = posts;
+  if (!post) notFound();
+  const image = post.coverImage;
+  const html = DOMPurify.sanitize(post.content, {
+    ALLOWED_TAGS: [
+      "b",
+      "strong",
+      "i",
+      "em",
+      "u",
+      "br",
+      "p",
+      "h2",
+      "h3",
+      "ul",
+      "li",
+      "ol",
+    ],
   });
-
   return (
     <main>
-      <div className="space-y-2">
-        <div className="mb-2 text-2xl font-bold">{post.title}</div>
-        <div>
-          <Image
-            src={post.coverImage.url}
-            alt="Example Image"
-            width={post.coverImage.width}
-            height={post.coverImage.height}
-            preload
-            className="rounded-xl"
-          />
-        </div>
-        <div dangerouslySetInnerHTML={{ __html: safeHTML }} />
-      </div>
+      <Link className="text-sm text-sky-800 hover:underline" href="/">
+        ← 記事一覧
+      </Link>
+      <article className="mt-5 space-y-6">
+        <header className="space-y-3 border-b border-slate-200 pb-5">
+          <h1 className="text-3xl font-bold tracking-tight">{post.title}</h1>
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <time dateTime={post.createdAt} className="mr-2 text-slate-600">
+              {new Date(post.createdAt).toLocaleDateString("ja-JP", {
+                dateStyle: "long",
+                timeZone: "Asia/Tokyo",
+              })}
+            </time>
+            {post.categories.map((category) => (
+              <span
+                key={category.id}
+                className="rounded-full bg-sky-50 px-3 py-1 text-sky-900"
+              >
+                {category.name}
+              </span>
+            ))}
+          </div>
+        </header>
+        <Image
+          src={image.url}
+          alt=""
+          width={image.width}
+          height={image.height}
+          preload
+          className="w-full rounded-xl"
+        />
+        <div
+          className="space-y-4 leading-8 wrap-anywhere [&_h2]:text-xl [&_h2]:font-bold [&_ul]:list-inside [&_ul]:list-disc"
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+      </article>
     </main>
   );
-};
-
-export default Page;
+}
