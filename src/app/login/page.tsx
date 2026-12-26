@@ -15,8 +15,6 @@ const Page: React.FC = () => {
   const [loginError, setLoginError] = useState("");
 
   const router = useRouter();
-  if (!supabase)
-    return <main>Supabase の接続情報を .env に設定してください。</main>;
 
   const updateEmailField = (value: string) => {
     setEmail(value);
@@ -35,7 +33,7 @@ const Page: React.FC = () => {
 
     try {
       console.log("ログイン処理を実行します。");
-      const { error } = await supabase!.auth.signInWithPassword({
+      const { error } = await supabase.auth.signInWithPassword({
         email,
         password,
       });

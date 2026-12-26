@@ -3,6 +3,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: false,
   devIndicators: false,
+  webpack(config) {
+    config.module.rules.push({
+      test: /globals\.css$/,
+      enforce: "pre",
+      loader: "@tailwindcss/turbopack",
+    });
+    return config;
+  },
   turbopack: {
     rules: {
       "*.css": {
