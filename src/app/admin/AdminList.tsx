@@ -97,7 +97,6 @@ export default function AdminList({
       {kind === "categories" && <h1>{label}一覧</h1>}
       {kind !== "microcms" && (
         <div className={styles.tools}>
-          {kind === "posts" && <h2>Supabase の記事</h2>}
           <Link className={styles.add} href={base + "/new"}>
             ＋ 新規作成
           </Link>
