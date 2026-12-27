@@ -18,7 +18,7 @@ export default function AdminList({
   kind,
   items,
 }: {
-  kind: "posts" | "categories" | "microcms";
+  kind: "posts" | "categories";
   items: Item[];
 }) {
   const router = useRouter();
@@ -27,12 +27,7 @@ export default function AdminList({
   const [message, setMessage] = useState("");
   const [busy, startTransition] = useTransition();
   const base = "/admin/" + kind;
-  const label =
-    kind === "posts"
-      ? "投稿記事"
-      : kind === "microcms"
-        ? "microCMS の記事"
-        : "カテゴリ";
+  const label = kind === "posts" ? "投稿記事" : "カテゴリ";
   const Wrapper = kind === "categories" ? "main" : "div";
   const term = query.trim().toLowerCase();
   const rows = items.filter((item) =>
@@ -95,13 +90,11 @@ export default function AdminList({
   return (
     <Wrapper className={kind === "categories" ? "comic-panel" : undefined}>
       {kind === "categories" && <h1>{label}一覧</h1>}
-      {kind !== "microcms" && (
-        <div className={styles.tools}>
-          <Link className={styles.add} href={base + "/new"}>
-            ＋ 新規作成
-          </Link>
-        </div>
-      )}
+      <div className={styles.tools}>
+        <Link className={styles.add} href={base + "/new"}>
+          ＋ 新規作成
+        </Link>
+      </div>
       <input
         type="search"
         disabled={busy}

@@ -1,7 +1,7 @@
 import ArticleDate from "@/app/_components/ArticleDate";
 import { coverUrl } from "@/lib/cover";
 import { loadPost } from "@/lib/blogApi";
-import Image from "next/image";
+import Image from "@/app/_components/FallbackImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DOMPurify from "isomorphic-dompurify";

@@ -42,7 +42,14 @@ export default function PhotoPicker({
         height={360}
         key={file ? "file" : "cover"}
         ref={preview}
-        src={existing || DEFAULT_COVER}
+        src={url || existing || DEFAULT_COVER}
+        onError={(e) => {
+          const img = e.currentTarget;
+
+          if (!img.src.endsWith("/images/default-cover.jpg")) {
+            img.src = "/images/default-cover.jpg";
+          }
+        }}
         alt={
           file || existing
             ? "カバー写真のプレビュー"
