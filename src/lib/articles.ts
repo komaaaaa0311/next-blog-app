@@ -1,7 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "./prisma";
-import { fetchPosts } from "./microcms";
 import { coverUrl } from "./cover";
 import type { Post } from "@/app/_types/Post";
 
@@ -54,25 +53,8 @@ const searchableArticles = unstable_cache(
 );
 
 export async function getArticles(id?: string, includeBody = false) {
-  if (id) {
-    // Local articles use Prisma UUIDs. Avoid a second network trip for CMS IDs.
-    if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id))
-      return fetchPosts(id);
-    const local = await databaseArticles(id).catch(() => null);
-    if (local?.length) return local;
-    const remote = await fetchPosts(id);
-    if (!local && !remote.length) throw Error("記事の読み込みに失敗しました");
-    return remote;
-  }
-  const results = await Promise.allSettled([
-    includeBody ? searchableArticles() : listDatabaseArticles(),
-    fetchPosts(undefined, !includeBody),
-  ]);
-  const posts = results.flatMap((r) =>
-    r.status === "fulfilled" ? r.value : [],
-  );
-  if (!posts.length && results.some((r) => r.status === "rejected"))
-    throw Error("記事の読み込みに失敗しました");
+  if (id) return databaseArticles(id);
+  const posts = await (includeBody ? searchableArticles() : listDatabaseArticles());
   return posts.sort(
     (a, b) =>
       Date.parse(b.publishedAt ?? b.createdAt) -
