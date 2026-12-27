@@ -15,8 +15,11 @@ function ImageWithFallback(props: ImageProps) {
   return (
     <Image
       {...props}
+      unoptimized
       src={failed ? FALLBACK_IMAGE : props.src}
-      onError={() => setFailed(true)}
+      onError={() => {
+        setFailed(true);
+      }}
     />
   );
 }

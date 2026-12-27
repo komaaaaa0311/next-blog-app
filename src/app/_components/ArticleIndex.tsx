@@ -3,7 +3,7 @@ import ArticleDate from "@/app/_components/ArticleDate";
 import { coverUrl } from "@/lib/cover";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "./FallbackImage";
 import type { Post } from "../_types/Post";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
