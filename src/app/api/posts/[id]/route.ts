@@ -1,3 +1,4 @@
+import { getArticles, toApiPost } from "@/lib/articles";
 import { prisma } from "@/lib/prisma";
 
 export async function GET(
@@ -6,20 +7,24 @@ export async function GET(
 ) {
   const { id } = await params;
   try {
-    const post = await prisma.post.findUnique({
-      where: { id },
-      select: {
-        id: true,
-        title: true,
-        content: true,
-        createdAt: true,
-        updatedAt: true,
-        coverImageURL: new URL(request.url).searchParams.get("editor") !== "1",
-        categories: {
-          select: { category: { select: { id: true, name: true } } },
-        },
-      },
-    });
+    const blog = new URL(request.url).searchParams.get("view") === "blog";
+    const post = blog
+      ? (await getArticles(id)).map(toApiPost)[0]
+      : await prisma.post.findUnique({
+          where: { id },
+          select: {
+            id: true,
+            title: true,
+            content: true,
+            createdAt: true,
+            updatedAt: true,
+            coverImageURL:
+              new URL(request.url).searchParams.get("editor") !== "1",
+            categories: {
+              select: { category: { select: { id: true, name: true } } },
+            },
+          },
+        });
     if (!post)
       return Response.json(
         { error: `id='${id}'の投稿記事は見つかりませんでした` },

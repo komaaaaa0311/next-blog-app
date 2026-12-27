@@ -74,6 +74,16 @@ export async function getArticles(id?: string, includeBody = false) {
   if (!posts.length && results.some((r) => r.status === "rejected"))
     throw Error("記事の読み込みに失敗しました");
   return posts.sort(
-    (a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt),
+    (a, b) =>
+      Date.parse(b.publishedAt ?? b.createdAt) -
+      Date.parse(a.publishedAt ?? a.createdAt),
   );
+}
+
+export function toApiPost({ coverImage, categories, ...post }: Post) {
+  return {
+    ...post,
+    coverImageURL: coverUrl(coverImage?.url),
+    categories: (categories ?? []).map((category) => ({ category })),
+  };
 }

@@ -1,0 +1,5 @@
+// 独自機能のデフォルト画像設定。授業の3モデルとはリレーションを持たない。
+model BlogSetting {
+  key   String @id
+  value String
+}

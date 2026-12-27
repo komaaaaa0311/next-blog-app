@@ -12,7 +12,7 @@ import { about, hobbies } from "./content";
 import s from "./page.module.css";
 
 // public/images に同名の写真を置くとアイコンから切り替わる。
-function hobbyImage(name: string) {
+function panelImage(name: string) {
   for (const extension of ["webp", "jpg", "jpeg", "png"]) {
     const file = `${name}.${extension}`;
     if (existsSync(join(process.cwd(), "public", "images", file))) {
@@ -61,6 +61,7 @@ function Panel({
   );
 }
 export default function About() {
+  const workImage = panelImage("work");
   return (
     <main className={"comic-page " + s.sheet}>
       <h1 className="sr-only">Komaについて</h1>
@@ -99,7 +100,7 @@ export default function About() {
             key={h.title}
             title={h.title}
             icon={icons[h.image]}
-            image={hobbyImage(h.image)}
+            image={panelImage(h.image)}
           >
             <p>{h.text}</p>
           </Panel>
@@ -123,7 +124,18 @@ export default function About() {
           <p>{about.work.content[0]}</p>
         </Panel>
         <div className={s.art}>
-          <FontAwesomeIcon icon={faLaptopCode} />
+            {workImage ? (
+              <div className={s.photo}>
+                <Image
+                  src={workImage}
+                  alt="制作物のプレビュー"
+                  fill
+                  sizes="(max-width: 900px) 100vw, 500px"
+                />
+              </div>
+            ) : (
+              <FontAwesomeIcon icon={faLaptopCode} />
+            )}
         </div>
       </div>
       <div className={s.goal}>

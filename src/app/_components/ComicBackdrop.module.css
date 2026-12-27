@@ -34,16 +34,20 @@
   );
 }
 .sky::after {
-  background: radial-gradient(circle, #10093766 1.35px, transparent 1.7px)
-    0 0 / 7px 7px;
+  background: radial-gradient(circle, #10093766 1.35px, transparent 1.7px) 0 0 /
+    7px 7px;
   mask-image: linear-gradient(155deg, #000 5%, transparent 32%, #000 74%);
+}
+.backdrop {
+  --city-size: clamp(290px, 38vh, 480px);
+  --margin-width: calc((100vw - var(--page-width)) / 2);
 }
 .city::before,
 .city::after {
   content: "";
   position: absolute;
   bottom: 0;
-  width: clamp(290px, 38vh, 480px);
+  width: var(--city-size);
   aspect-ratio: 1;
   background: url("/images/comic-city.svg") left bottom / contain no-repeat;
   mask-image: linear-gradient(to right, black 80%, transparent);
@@ -57,39 +61,35 @@
   background-position: right bottom;
   background-size: 125% auto;
 }
-@media (max-width: 760px) {
-  .city {
-    display: none;
-  }
-}
-.web {
+
+.stardust {
   position: absolute;
   top: -2%;
   left: -1%;
   width: min(38vw, 34rem);
   aspect-ratio: 1;
-  background: url("/images/web.svg") no-repeat center/contain;
-  opacity: 0.32;
+  background: url("/images/stardust.svg") no-repeat center/contain;
+  opacity: 0.7;
 }
-.web + .web {
+.stardust + .stardust {
   inset: auto -1% -2% auto;
   rotate: 180deg;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .web {
-    animation: web-sway 7s ease-in-out infinite alternate;
+  .stardust {
+    animation: twinkle 7s ease-in-out infinite alternate;
   }
-  .web + .web {
+  .stardust + .stardust {
     animation-delay: -6s;
   }
   .sky {
     animation: drift 10s ease-in-out infinite alternate;
   }
 }
-@keyframes web-sway {
+@keyframes twinkle {
   to {
     transform: scale(1.09) rotate(4deg);
-    opacity: 0.48;
+    opacity: 0.96;
   }
 }
 @keyframes drift {
@@ -98,5 +98,467 @@
   }
   to {
     translate: 3% -2%;
+  }
+}
+
+.incident {
+  position: absolute;
+  inset: 0;
+  --roof: calc(var(--city-size) * 0.61);
+  --side: min(112px, calc(var(--margin-width) * 0.92));
+  --fire-x: calc(var(--side) * 0.55);
+}
+.tower {
+  position: absolute;
+  bottom: 0;
+  width: var(--side);
+  height: var(--roof);
+  background:
+    repeating-linear-gradient(90deg, #0a1126 0 11px, transparent 11px 19px),
+    repeating-linear-gradient(#0a1126 0 14px, transparent 14px 23px),
+    linear-gradient(130deg, #617caa, #1f2c51 35%, #101a34);
+  border-top: 4px solid #080f22;
+  box-shadow:
+    inset -8px 0 #101832,
+    0 -1px #778bb4;
+}
+.tower {
+  left: 0;
+  height: calc(var(--roof) * 0.87);
+}
+.lookout {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(80px, calc(var(--side) * 0.8));
+  height: calc(var(--roof) * 0.28);
+  background: repeating-linear-gradient(
+    90deg,
+    #090b1c 0 12px,
+    #151937 12px 15px
+  );
+  border-top: 3px solid #ff9155;
+  box-shadow: -4px 5px #080919;
+}
+.lookout svg {
+  position: absolute;
+  bottom: 100%;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 4px #ff863c88);
+}
+.tatteredCape {
+  transform-origin: 46px 26px;
+}
+.moon {
+  position: absolute;
+  top: clamp(26px, 7vh, 72px);
+  left: min(38px, calc(var(--margin-width) * 0.17));
+  width: min(116px, calc(var(--margin-width) * 0.75));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 68% 28%, #fffef1, #cee4ff 56%, #8bb4ed);
+  box-shadow:
+    0 0 15px #b7e6ff88,
+    0 0 45px #a2ddff55;
+}
+.hero {
+  position: absolute;
+  width: 107%;
+  top: 8%;
+  right: -2%;
+  rotate: -6deg;
+  fill: #080e20;
+  overflow: visible;
+}
+.nearWing,
+.farWing {
+  transform-origin: 108px 80px;
+}
+.cape {
+  transform-origin: 96px 23px;
+}
+.burning {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: var(--roof);
+  width: var(--side);
+  isolation: isolate;
+}
+.burning > div,
+.burning::after {
+  position: absolute;
+  pointer-events: none;
+}
+.burning::before {
+  content: "";
+  position: absolute;
+  inset: -35% -12% 38%;
+  background: radial-gradient(
+    ellipse at 55% 70%,
+    #ffad41,
+    #fc471cad 32%,
+    transparent 71%
+  );
+}
+.structure {
+  inset: 0;
+  background: url("/images/damaged-tower.svg") center/100% 100% no-repeat;
+}
+/* The same 36-frame strip plays at independent rates behind and in front of the facade. */
+.interior,
+.leftFlames,
+.rightFlames,
+.windowFlames {
+  background: url("/images/roof-fire.webp") 0 40% / 100% 3600% no-repeat;
+  mask-image: linear-gradient(black 74%, transparent);
+}
+.interior {
+  inset: -57% -26% 39% -31%;
+  --rate: 2.3s;
+  --phase: -0.4s;
+}
+.leftFlames {
+  inset: -11% 62% 31% -24%;
+  rotate: -7deg;
+  --rate: 1.66s;
+  --phase: -1.2s;
+}
+.rightFlames {
+  inset: -29% -22% 46% 58%;
+  scale: -1 1;
+  --rate: 2.04s;
+  --phase: -0.9s;
+}
+.windowFlames {
+  inset: 21% 8% 26% 20%;
+  opacity: 0.88;
+  --rate: 1.42s;
+  --phase: -0.2s;
+}
+.burning::after {
+  content: "";
+  inset: -38% -32% 16%;
+  background: radial-gradient(
+    ellipse,
+    #ff8c2259,
+    #ff42152b 45%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+}
+.embers {
+  width: 2px;
+  height: 3px;
+  background: #ffe5a0;
+  bottom: 92%;
+  left: 46%;
+  box-shadow:
+    -26px 14px #ff9639,
+    19px -22px #ffc067,
+    31px 4px #ff8539,
+    -11px -18px #ffe9bc,
+    7px 23px #ffbc52;
+}
+.helicopter {
+  position: absolute;
+  width: min(78px, calc(var(--side) * 0.84));
+  right: var(--fire-x);
+  translate: 50% 0;
+  top: 19%;
+  color: #090f23;
+  fill: currentColor;
+}
+.helicopter svg {
+  display: block;
+  position: relative;
+}
+.beam {
+  position: absolute;
+  left: 81%;
+  top: 77%;
+  translate: -50% 0;
+  width: 115%;
+  height: calc(86vh - var(--roof));
+  transform-origin: top center;
+  rotate: 4deg;
+  clip-path: polygon(48% 0, 52% 0, 100% 100%, 0 100%);
+  background: linear-gradient(#fffde5, #effaff66 60%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 45% 55%, transparent);
+}
+.rotor,
+.tailRotor {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.smoke {
+  position: absolute;
+  bottom: calc(var(--roof) * 0.76);
+  right: var(--fire-x);
+  width: var(--side);
+  aspect-ratio: 1;
+  translate: 50% 0;
+}
+.smoke i {
+  position: absolute;
+  bottom: -13%;
+  left: -17%;
+  width: 134%;
+  aspect-ratio: 1;
+  background: url("/images/smoke.svg") center/contain no-repeat;
+  transform: translateY(-16%);
+}
+.smoke i:nth-child(2) {
+  transform: translate(8%, -52%) scale(1.4);
+  opacity: 0.7;
+}
+.smoke i:nth-child(3) {
+  transform: translate(23%, -95%) scale(1.85);
+  opacity: 0.4;
+}
+.smoke i:nth-child(4) {
+  transform: translate(40%, -145%) scale(2.3);
+  opacity: 0.16;
+}
+
+@media (max-width: 80rem) {
+  .incident {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--scene-space);
+    overflow: hidden;
+  }
+  .incident {
+    --roof: 29px;
+    --side: 62px;
+  }
+  .lookout {
+    width: 39px;
+    height: 23px;
+  }
+  .tower {
+    display: none;
+  }
+  .moon {
+    top: 9px;
+    left: clamp(12px, 5vw, 48px);
+    width: 56px;
+  }
+  .burning {
+    right: 42px;
+    height: 49px;
+    width: 58px;
+  }
+  .smoke {
+    right: 76px;
+    width: 44px;
+  }
+
+  .embers {
+    scale: 0.6;
+  }
+  .helicopter {
+    width: 53px;
+    right: 175px;
+    top: 4px;
+  }
+  .beam {
+    rotate: -75deg;
+    height: 106px;
+    width: 45px;
+  }
+  .city::before {
+    display: none;
+  }
+  .city::after {
+    top: 0;
+    width: 135px;
+    height: var(--scene-space);
+    background-size: 100% auto;
+    background-position: center 30%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .interior,
+  .leftFlames,
+  .rightFlames,
+  .windowFlames {
+    animation: flames var(--rate) steps(36, jump-none) var(--phase) infinite;
+  }
+  .embers {
+    animation: rise 2.6s ease-out infinite;
+  }
+  .burning::after {
+    animation: glow 0.72s ease-in-out infinite alternate;
+  }
+  .beam {
+    animation: scan 5s ease-in-out infinite alternate;
+  }
+  .helicopter {
+    animation: patrol 10s ease-in-out infinite alternate;
+  }
+  .rotor {
+    animation: sweep 0.16s linear infinite alternate;
+  }
+  .tailRotor {
+    animation: spin 0.35s linear infinite;
+  }
+  .hero {
+    animation: hoverAboveCity 4.6s ease-in-out infinite;
+  }
+  .nearWing {
+    animation: wingbeat 2.3s ease-in-out infinite;
+  }
+  .farWing {
+    animation: wingbeat 2.3s ease-in-out -0.08s infinite;
+  }
+  .tatteredCape {
+    animation: gust 1.7s ease-in-out infinite alternate;
+  }
+  .cape {
+    animation: flutter 1.35s ease-in-out infinite alternate;
+  }
+  .smoke i {
+    animation: plume 6s linear infinite;
+  }
+  .smoke i:nth-child(2) {
+    animation-delay: -1.5s;
+  }
+  .smoke i:nth-child(3) {
+    animation-delay: -3s;
+  }
+  .smoke i:nth-child(4) {
+    animation-delay: -4.5s;
+  }
+}
+@keyframes patrol {
+  0% {
+    transform: translate(-4%, -20%) rotate(-3deg);
+  }
+  53% {
+    transform: translate(7%, 24%) rotate(3deg);
+  }
+  100% {
+    transform: translate(-6%, 7%) rotate(-1deg);
+  }
+}
+@keyframes sweep {
+  to {
+    transform: scaleX(0.28);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes rise {
+  0% {
+    transform: translate(-5px, 16px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  65% {
+    transform: translate(6px, -35px);
+  }
+  100% {
+    transform: translate(23px, -67px);
+    opacity: 0;
+  }
+}
+@keyframes flames {
+  from {
+    background-position-y: 0%;
+  }
+  to {
+    background-position-y: 100%;
+  }
+}
+@keyframes scan {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+@keyframes glow {
+  0%,
+  65% {
+    opacity: 0.56;
+  }
+  35%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes wingbeat {
+  0%,
+  100% {
+    transform: scaleY(1.06);
+  }
+  45% {
+    transform: scaleY(0.54) skewX(6deg);
+  }
+  70% {
+    transform: scaleY(0.75) skewX(3deg);
+  }
+}
+@keyframes hoverAboveCity {
+  0%,
+  100% {
+    transform: translate(-2%, 6%) rotate(-2deg);
+  }
+  50% {
+    transform: translate(2%, -7%) rotate(2deg);
+  }
+}
+@keyframes gust {
+  from {
+    transform: skewY(-12deg) scaleY(0.88);
+  }
+  to {
+    transform: skewY(7deg) scaleY(1.04);
+  }
+}
+@keyframes flutter {
+  0% {
+    d: path(
+      "M97 23C72 20 60 47 37 36Q16 24 1 43Q15 40 22 56C39 82 65 73 86 50L97 34Z"
+    );
+    transform: skewY(-3deg);
+  }
+  55% {
+    d: path(
+      "M97 23C72 14 61 42 34 35Q12 32 2 19Q5 39 19 49C36 59 56 82 86 50L97 34Z"
+    );
+    transform: skewY(2deg);
+  }
+  100% {
+    d: path(
+      "M97 23C71 27 57 19 36 12Q14 4 0 24Q13 18 22 37C37 66 67 54 86 50L97 34Z"
+    );
+    transform: skewY(5deg);
+  }
+}
+@keyframes plume {
+  0% {
+    transform: translate(0, 0) scale(0.48) rotate(-12deg);
+    opacity: 0;
+  }
+  16% {
+    transform: translate(-5%, -20%) scale(0.92) rotate(4deg);
+    opacity: 1;
+  }
+  48% {
+    transform: translate(12%, -66%) scale(1.55) rotate(28deg);
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate(52%, -168%) scale(2.6) rotate(64deg);
+    opacity: 0;
   }
 }

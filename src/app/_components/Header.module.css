@@ -6,7 +6,7 @@
   gap: 1rem;
   padding: 1.1rem clamp(0.8rem, 2vw, 2rem);
   width: min(calc(100% - 2 * var(--gutter)), var(--page-width));
-  margin: clamp(12px, 2vw, 24px) auto;
+  margin: var(--scene-space, clamp(12px, 2vw, 24px)) auto clamp(12px, 2vw, 24px);
   border: var(--outline);
   box-shadow: var(--shadow);
   background:
@@ -17,7 +17,7 @@
       var(--ink) 36% 36.4%,
       var(--paper) 36.5%
     ),
-    url("/images/web.svg") left top / 16rem no-repeat,
+    url("/images/stardust.svg") left top / 16rem no-repeat,
     var(--web-red);
   color: var(--ink);
   font: italic 800 clamp(1rem, 2vw, 1.5rem)/1.15 var(--display-font);
@@ -35,10 +35,10 @@
   paint-order: stroke fill;
 }
 .brand svg {
-  color: var(--ink);
-  stroke: white;
-  stroke-width: 19;
-  paint-order: stroke fill;
+  width: 1.16em;
+  height: 1.16em;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 0 var(--ink));
 }
 .header nav {
   position: relative;
@@ -78,7 +78,7 @@
         var(--ink) 3.9rem 4.08rem,
         var(--paper) 4.08rem
       ),
-      url("/images/web.svg") top left/11rem no-repeat,
+      url("/images/stardust.svg") top left/11rem no-repeat,
       var(--web-red);
     justify-content: center;
     padding: 0.65rem 0.25rem;

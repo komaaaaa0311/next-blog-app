@@ -1,11 +1,18 @@
 "use client";
+import ArticleDate from "@/app/_components/ArticleDate";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { adminRequest } from "@/lib/adminRequest";
 import styles from "./AdminList.module.css";
 
-type Item = { id: string; title: string; description: string; tags?: string[] };
+type Item = {
+  postedAt?: string;
+  id: string;
+  title: string;
+  description: string;
+  tags?: string[];
+};
 
 export default function AdminList({
   kind,
@@ -159,6 +166,11 @@ export default function AdminList({
               />
               <div>
                 <strong>{row.title}</strong>
+                {row.postedAt && (
+                  <div>
+                    <ArticleDate date={row.postedAt} />
+                  </div>
+                )}
                 <p>{row.description}</p>
                 {row.tags?.map((tag) => (
                   <span key={tag}>{tag}</span>

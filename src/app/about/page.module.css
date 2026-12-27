@@ -137,8 +137,12 @@
   margin-left: calc(-1 * var(--slant));
   padding-left: var(--slant);
 }
-.work svg {
+.work svg,
+.work .photo {
   transform: skewX(14deg) skewY(1.6deg);
+}
+.work .photo {
+  inset: -6% calc(-1 * var(--slant)) -6% calc(-0.5 * var(--slant));
 }
 .pair,
 .hobbies {
@@ -293,6 +297,10 @@
   }
   .work .art {
     grid-row: 1;
+  }
+  .work .art:has(.photo) {
+    aspect-ratio: 16 / 9;
+    width: 100%;
   }
   .goal a {
     margin-bottom: 1.5rem;

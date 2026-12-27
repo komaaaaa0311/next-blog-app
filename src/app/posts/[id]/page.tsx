@@ -1,5 +1,6 @@
+import ArticleDate from "@/app/_components/ArticleDate";
 import { coverUrl } from "@/lib/cover";
-import { getArticles } from "@/lib/articles";
+import { loadPost } from "@/lib/blogApi";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,7 +12,7 @@ export default async function PostPage({
 }: PageProps<"/posts/[id]">) {
   const { id } = await params;
   const posted = (await searchParams).posted === "1";
-  const posts = await getArticles(id).catch(() => null);
+  const posts = await loadPost(id).catch(() => null);
   if (!posts)
     return <main className="comic-panel">記事を取得できませんでした。</main>;
   const [post] = posts;
@@ -47,12 +48,7 @@ export default async function PostPage({
         <header className="space-y-3 border-b border-slate-200 pb-5">
           <h1 className="text-3xl font-bold tracking-tight">{post.title}</h1>
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <time dateTime={post.createdAt} className="mr-2 text-slate-600">
-              {new Date(post.createdAt).toLocaleDateString("ja-JP", {
-                dateStyle: "long",
-                timeZone: "Asia/Tokyo",
-              })}
-            </time>
+            <ArticleDate date={post.publishedAt ?? post.createdAt} />
             {post.categories.map((category) => (
               <span
                 key={category.id}

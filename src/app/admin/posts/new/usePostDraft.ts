@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 
-type Fields = { title: string; content: string; categoryIds: string[] };
+type Fields = {
+  title: string;
+  content: string;
+  categoryIds: string[];
+  coverImageURL: string;
+};
 type Draft = Partial<Fields> & { photo?: File };
 const failure =
   "下書きを保存できません。ブラウザの保存設定と空き容量を確認してください。";
@@ -76,13 +81,23 @@ export function usePostDraft(userId?: string) {
 
   function saveFields(form: HTMLFormElement) {
     const values = new FormData(form);
+    const photo = values.get("photo");
     const fields: Fields = {
       title: String(values.get("title") ?? ""),
       content: String(values.get("content") ?? ""),
+      coverImageURL:
+        photo instanceof File && photo.size
+          ? ""
+          : String(values.get("coverImageURL") ?? ""),
       categoryIds: values.getAll("categoryIds").map(String),
     };
     write((store) => {
-      if (fields.title || fields.content || fields.categoryIds.length)
+      if (
+        fields.title ||
+        fields.content ||
+        fields.categoryIds.length ||
+        fields.coverImageURL
+      )
         store.put(fields, "fields");
       else store.delete("fields");
     });

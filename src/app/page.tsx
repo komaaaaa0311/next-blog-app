@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { connection } from "next/server";
-import { getArticles } from "@/lib/articles";
+import { loadPosts } from "@/lib/blogApi";
 import ArticleIndex from "./_components/ArticleIndex";
 import { excerpt } from "@/lib/excerpt";
 
 export default async function Home() {
   await connection();
-  const posts = await getArticles(undefined, true).catch(() => null);
+  const posts = await loadPosts().catch(() => null);
   if (!posts)
     return (
       <main className="comic-panel" role="alert">

@@ -6,6 +6,7 @@ export type Post = {
   title: string;
   content: string;
   createdAt: string;
+  publishedAt?: string;
   categories: Category[];
   coverImage: CoverImage;
 };

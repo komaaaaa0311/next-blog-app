@@ -1,14 +1,21 @@
+import { getArticles, toApiPost } from "@/lib/articles";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
-export const GET = async () => {
+export const GET = async (req: Request) => {
   try {
+    const view = new URL(req.url).searchParams.get("view");
+    if (view === "blog")
+      return NextResponse.json(
+        (await getArticles(undefined, true)).map(toApiPost),
+      );
     const posts = await prisma.post.findMany({
       // ◀ 推論を利用して posts の型を決定
       select: {
         id: true,
         title: true,
-        content: true,
+        content: view !== "admin",
+        updatedAt: true,
         createdAt: true,
         categories: {
           select: {

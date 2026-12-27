@@ -1,12 +1,9 @@
 import { connection } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { readApi, type CategoryRow } from "@/lib/blogApi";
 import AdminList from "../AdminList";
 export default async function Categories() {
   await connection();
-  const categories = await prisma.category.findMany({
-    orderBy: { createdAt: "desc" },
-    select: { id: true, name: true, _count: { select: { posts: true } } },
-  });
+  const categories = await readApi<CategoryRow[]>("/api/categories");
   return (
     <AdminList
       kind="categories"

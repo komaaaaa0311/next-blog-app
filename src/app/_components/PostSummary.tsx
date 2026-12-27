@@ -1,4 +1,5 @@
 "use client";
+import ArticleDate from "@/app/_components/ArticleDate";
 import type { Post } from "@/app/_types/Post";
 import Link from "next/link";
 import DOMPurify from "isomorphic-dompurify";
@@ -9,11 +10,6 @@ type Props = {
 
 const PostSummary: React.FC<Props> = (props) => {
   const { post } = props;
-  const getdate = new Date(post.createdAt);
-  const year: number = getdate.getFullYear();
-  const month: number = getdate.getMonth() + 1;
-  const date: number = getdate.getDate();
-  const formatdate = `${year}/${month}/${date}`;
   const getcategory = post.categories;
   const safeHTML = DOMPurify.sanitize(post.content, {
     ALLOWED_TAGS: ["b", "strong", "i", "em", "u", "br"],
@@ -21,7 +17,7 @@ const PostSummary: React.FC<Props> = (props) => {
   return (
     <div className="space-y-2 border border-slate-400 p-3">
       <div className="flex justify-between">
-        {formatdate}
+        <ArticleDate date={post.publishedAt ?? post.createdAt} />
         <div className="flex gap-1">
           {getcategory.map((category) => (
             <div

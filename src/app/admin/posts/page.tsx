@@ -1,12 +1,13 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { prisma } from "@/lib/prisma";
+import { readApi, type PostRow } from "@/lib/blogApi";
 import AdminList from "../AdminList";
 import { fetchPosts } from "@/lib/microcms";
 import styles from "../AdminList.module.css";
 
 async function CmsList() {
   const remote = await fetchPosts(undefined, true).catch(() => null);
+  if (remote?.length === 0) return null;
   if (!remote) return <p>microCMS の記事を取得できませんでした。</p>;
   return (
     <section className={styles.external}>
@@ -22,6 +23,7 @@ async function CmsList() {
         items={remote.map((p) => ({
           id: p.id,
           title: p.title,
+          postedAt: p.publishedAt ?? p.createdAt,
           description: "microCMS",
           tags: p.categories?.map((c) => c.name),
         }))}
@@ -30,24 +32,19 @@ async function CmsList() {
   );
 }
 async function LocalList() {
-  const posts = await prisma.post.findMany({
-    orderBy: { createdAt: "desc" },
-    select: {
-      id: true,
-      title: true,
-      updatedAt: true,
-      categories: { select: { category: { select: { name: true } } } },
-    },
-  });
+  const posts = await readApi<PostRow[]>("/api/posts?view=admin");
   return (
     <AdminList
       kind="posts"
       items={posts.map((p) => ({
         id: p.id,
         title: p.title,
+        postedAt: p.createdAt,
         description:
           "更新日 " +
-          p.updatedAt.toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" }),
+          new Date(p.updatedAt).toLocaleDateString("ja-JP", {
+            timeZone: "Asia/Tokyo",
+          }),
         tags: p.categories.map((c) => c.category.name),
       }))}
     />

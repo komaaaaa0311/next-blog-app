@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="ash">
+      <stop stop-color="#121420"/>
+      <stop offset=".5" stop-color="#292737" stop-opacity=".94"/>
+      <stop offset=".78" stop-color="#58505d" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#736776" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="billow" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="19" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="76" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#billow)" fill="url(#ash)">
+    <circle cx="110" cy="82" r="60"/>
+    <circle cx="72" cy="113" r="47"/>
+    <circle cx="121" cy="123" r="44"/>
+  </g>
+</svg>

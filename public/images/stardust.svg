@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+<defs>
+  <path id="spark" d="M0-16Q1-2 11 0Q1 2 0 16Q-1 2-11 0Q-1-2 0-16" fill="#fff6c6"/>
+  <linearGradient id="tail" x2="1" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#a6eaff" stop-opacity="0"/></linearGradient>
+</defs>
+<path fill="url(#tail)" d="M47 154Q135 14 327 6Q139 20 47 154M49 157Q130 33 286 20Q135 40 49 157M24 288Q78 147 265 88Q82 150 24 288"/>
+<use href="#spark" x="47" y="154"/><use href="#spark" x="21" y="41"/><use href="#spark" x="144" y="59"/><use href="#spark" x="84" y="204"/>
+<use href="#spark" transform="translate(26 289) scale(.8)"/><use href="#spark" transform="translate(207 18) scale(.6)"/>
+<g fill="white"><circle cx="93" cy="32" r="3"/><circle cx="36" cy="106" r="2"/><circle cx="107" cy="122" r="2"/><circle cx="19" cy="194" r="3"/><circle cx="66" cy="267" r="2"/><circle cx="37" cy="333" r="3"/><circle cx="78" cy="160" r="2"/></g>
+</svg>

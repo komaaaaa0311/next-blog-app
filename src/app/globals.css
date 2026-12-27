@@ -31,6 +31,12 @@
   --gutter: clamp(12px, 2vw, 28px);
 }
 
+@media (max-width: 80rem) {
+  :root {
+    --scene-space: 76px;
+  }
+}
+
 body {
   isolation: isolate;
   background: var(--web-blue);

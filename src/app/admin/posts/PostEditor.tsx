@@ -189,6 +189,7 @@ export default function PostEditor({
           </label>
           <PhotoPicker
             restoredPhoto={draft.initial?.photo}
+            restoredUrl={draft.initial?.coverImageURL}
             onPhotoChange={userId ? draft.savePhoto : undefined}
             initial={
               id

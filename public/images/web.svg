@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="white" stroke-width="2">
-  <path d="M0 0H400M0 0L390 105M0 0L346 200M0 0L283 283M0 0L200 346M0 0L105 390M0 0V400"/>
-  <defs>
-    <path id="arc" vector-effect="non-scaling-stroke" d="M390 0Q362 48 377 101Q338 140 338 195Q290 222 276 276Q222 290 195 338Q140 338 101 377Q48 362 0 390"/>
-  </defs>
-  <use href="#arc"/><use href="#arc" transform="scale(.77)"/>
-  <use href="#arc" transform="scale(.57)"/><use href="#arc" transform="scale(.4)"/>
-  <use href="#arc" transform="scale(.26)"/><use href="#arc" transform="scale(.15)"/>
-</svg>

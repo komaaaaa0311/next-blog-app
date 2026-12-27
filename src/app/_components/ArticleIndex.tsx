@@ -1,21 +1,16 @@
 "use client";
+import ArticleDate from "@/app/_components/ArticleDate";
 import { coverUrl } from "@/lib/cover";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Post } from "../_types/Post";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMagnifyingGlass, faSpider } from "@fortawesome/free-solid-svg-icons";
+import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import s from "./ArticleIndex.module.css";
 
 type Article = Omit<Post, "content"> & { excerpt: string };
 const PAGE_SIZE = 6;
-const dateFormat = new Intl.DateTimeFormat("ja-JP", {
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-  timeZone: "Asia/Tokyo",
-});
 function Cover({
   post,
   featured = false,
@@ -35,9 +30,6 @@ function Cover({
       />
     </div>
   );
-}
-function ArticleDate({ date }: { date: string }) {
-  return <time dateTime={date}>{dateFormat.format(new Date(date))}</time>;
 }
 export default function ArticleIndex({ posts }: { posts: Article[] }) {
   const [query, setQuery] = useState("");
@@ -64,13 +56,10 @@ export default function ArticleIndex({ posts }: { posts: Article[] }) {
       {latest && (
         <section className={s.hero}>
           <Cover post={latest} featured />
-          <span className={s.spider} aria-hidden="true">
-            <FontAwesomeIcon icon={faSpider} />
-          </span>
           <div className={s.intro}>
             <div className={s.kicker}>
               <strong>最新記事</strong>
-              <ArticleDate date={latest.createdAt} />
+              <ArticleDate date={latest.publishedAt ?? latest.createdAt} />
             </div>
             <h2>{latest.title}</h2>
             {latest.categories.length > 0 && (
@@ -138,7 +127,7 @@ export default function ArticleIndex({ posts }: { posts: Article[] }) {
               >
                 <Cover post={post} />
                 <div className={s.meta}>
-                  <ArticleDate date={post.createdAt} />
+                  <ArticleDate date={post.publishedAt ?? post.createdAt} />
                   {post.categories.map((c) => (
                     <span key={c.id}>{c.name}</span>
                   ))}

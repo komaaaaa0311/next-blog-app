@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 200" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="glass" x2=".23" y2="1">
+      <stop stop-color="#ff8d39"/><stop offset=".33" stop-color="#993321"/>
+      <stop offset=".7" stop-color="#363044"/><stop offset="1" stop-color="#1a2039"/>
+    </linearGradient>
+    <pattern id="floors" width="22" height="25" patternUnits="userSpaceOnUse">
+      <path d="M0 0H22V12H11V25H0Z" fill="#100e19"/>
+      <path d="M11 12V24H22" fill="none" stroke="#090914" stroke-width="2"/>
+    </pattern>
+    <path id="shell" d="M0 200V87L14 84 14 74 30 76 41 67 45 73 51 79 60 78 62 96 71 91 79 71 83 75 88 60 100 64 99 45 112 38V200Z"/>
+  </defs>
+  <use href="#shell" fill="url(#glass)"/>
+  <use href="#shell" fill="url(#floors)"/>
+  <!-- Broken columns and tilted slabs leave open gaps for the fire. -->
+  <g fill="#140f1a" stroke="#0c0b14" stroke-linejoin="round">
+    <path d="M5 94 2 14 8 10 10 28 15 34 10 35 14 94ZM23 79 21 5 27 9 26 28 31 36 28 37 31 79ZM38 74 44 41 48 48 46 75Z"/>
+    <path d="M0 22 30 15 33 21 9 28ZM1 39 24 34 39 43 35 48 27 42 2 46ZM1 57 24 54 54 72 49 77 23 61 3 64Z"/>
+    <path d="M68 102 75 37 80 33 76 77 73 93ZM85 76 89 9 95 0 93 47 89 72ZM104 48 108 12 112 8V53Z"/>
+    <path d="M76 30 94 17 112 15V21L92 23 81 33ZM59 66 86 40 112 36V42L87 47 65 69ZM50 100 76 80 88 60 112 54V61L91 65 81 84 57 105Z"/>
+    <path d="M0 81 24 74 42 84 57 86 53 94 26 81 0 91Z"/>
+    <path d="M0 102 23 94 38 103 61 108 80 89 112 83V91L79 98 66 119 37 110 20 103 0 111Z"/>
+  </g>
+  <g fill="none" stroke="#1c1420" stroke-width="2">
+    <path d="M5 28 26 37 8 58 29 75M87 22 107 39 86 57M43 63 50 33 46 26M28 22 34 2M55 82 74 57M77 43 74 25 79 12M90 10 85 4"/>
+    <path d="M31 21Q47 60 75 30M14 64Q49 115 77 66"/>
+  </g>
+  <path d="M1 38 24 33 36 41M2 56 24 53 51 69M66 58 86 39 112 35M0 80 24 73 42 83M77 29 94 16" fill="none" stroke="#ffab58" stroke-width="1.5"/>
+  <path fill="#100e19" d="M40 100 67 119 55 126 70 140 51 129 56 119 33 112ZM89 91 81 119 93 135 83 153 89 136 76 119Z"/>
+</svg>

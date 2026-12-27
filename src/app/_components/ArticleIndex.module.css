@@ -247,32 +247,8 @@
   }
 }
 
-/* The thread and spider share the same pivot at the top of the cover. */
 .hero {
   overflow: hidden;
-}
-.spider {
-  position: absolute;
-  left: 9%;
-  top: 0;
-  display: grid;
-  justify-items: center;
-  pointer-events: none;
-  transform-origin: top;
-  color: #ed2547;
-  font-size: clamp(1.3rem, 2.5vw, 2rem);
-  filter: drop-shadow(2px 3px 0 var(--ink));
-}
-.spider::before {
-  content: "";
-  width: 2px;
-  height: clamp(26px, 4vw, 54px);
-  background: white;
-}
-.spider svg {
-  stroke: white;
-  stroke-width: 24;
-  paint-order: stroke fill;
 }
 
 .cover {
@@ -290,10 +266,6 @@
   color: var(--teal);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .spider {
-    animation: swing 5s ease-in-out infinite alternate;
-  }
-
   .card,
   .filters button,
   .pages button,
@@ -324,20 +296,6 @@
     box-shadow: 0 2px var(--ink);
   }
 }
-@keyframes swing {
-  from {
-    rotate: -12deg;
-  }
-  to {
-    rotate: 14deg;
-  }
-}
-@media (max-width: 680px) {
-  .spider {
-    left: 12%;
-  }
-}
-
 .hero::after {
   content: "";
   pointer-events: none;
@@ -346,9 +304,9 @@
   top: 0;
   width: clamp(4rem, 11vw, 9rem);
   aspect-ratio: 1;
-  background: url("/images/web.svg") no-repeat center/contain;
+  background: url("/images/stardust.svg") no-repeat center/contain;
   transform: scaleX(-1);
-  filter: brightness(0.45);
+  filter: brightness(0.65) sepia(1) hue-rotate(185deg) saturate(4);
   opacity: 0.22;
 }
 @media (prefers-reduced-motion: no-preference) {

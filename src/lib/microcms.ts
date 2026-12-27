@@ -34,7 +34,7 @@ export async function fetchPosts(
     if (summary)
       url.searchParams.set(
         "fields",
-        "id,title,createdAt,categories,coverImage",
+        "id,title,createdAt,publishedAt,categories,coverImage",
       );
   }
   while (true) {

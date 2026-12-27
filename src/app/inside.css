@@ -33,7 +33,7 @@
   font-size: 1.3rem;
   font-weight: 900;
 }
-.comic-panel a:not(.amecomi-button) {
+.comic-panel :where(a:not(.amecomi-button)) {
   color: #1347a9;
   font-weight: 800;
   text-decoration: underline;

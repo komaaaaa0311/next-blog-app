@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { DEFAULT_COVER, MAX_PHOTO_BYTES, PHOTO_TYPES } from "@/lib/cover";
 import s from "./PhotoPicker.module.css";
@@ -6,27 +6,30 @@ import s from "./PhotoPicker.module.css";
 export default function PhotoPicker({
   initial,
   restoredPhoto,
+  restoredUrl = "",
   onPhotoChange,
   setting = false,
 }: {
   initial?: string;
   restoredPhoto?: File;
+  restoredUrl?: string;
   onPhotoChange?: (file?: File) => void;
   setting?: boolean;
 }) {
   const [removed, setRemoved] = useState(false);
   const existing = removed ? undefined : initial;
   const [file, setFile] = useState(restoredPhoto);
-  const [preview, setPreview] = useState("");
+  const [url, setUrl] = useState(restoredUrl);
+  const preview = useRef<HTMLImageElement>(null);
   const [error, setError] = useState("");
   useEffect(() => {
-    const url = file ? URL.createObjectURL(file) : "";
-    setPreview(url);
-    return () => {
-      if (url) URL.revokeObjectURL(url);
-    };
+    if (!file || !preview.current) return;
+    const src = URL.createObjectURL(file);
+    preview.current.src = src;
+    return () => URL.revokeObjectURL(src);
   }, [file]);
   function select(photo?: File) {
+    if (photo) setUrl("");
     setFile(photo);
     onPhotoChange?.(photo);
   }
@@ -37,16 +40,18 @@ export default function PhotoPicker({
         unoptimized
         width={720}
         height={360}
-        src={preview || existing || DEFAULT_COVER}
+        key={file ? "file" : "cover"}
+        ref={preview}
+        src={existing || DEFAULT_COVER}
         alt={
-          preview || existing
+          file || existing
             ? "カバー写真のプレビュー"
             : "写真を選ばない場合のカバー"
         }
       />
       <div className={s.actions}>
         <label className={s.select}>
-          {preview || existing ? "写真を変更" : "写真を選ぶ"}
+          {file || existing ? "写真を変更" : "写真を選ぶ"}
           <input
             type="file"
             required={setting}
@@ -69,7 +74,7 @@ export default function PhotoPicker({
             }}
           />
         </label>
-        {(preview || (existing && !setting)) && (
+        {(file || (existing && !setting)) && (
           <button
             type="button"
             onClick={(e) => {
@@ -84,11 +89,30 @@ export default function PhotoPicker({
         )}
       </div>
       {error && <p role="alert">{error}</p>}
+      {!setting && !file && (
+        <details open={restoredUrl ? true : undefined}>
+          <summary className="cursor-pointer font-bold">
+            画像URLを指定する
+          </summary>
+          <label className="mt-2 block">
+            カバー画像のURL
+            <input
+              type="url"
+              className="w-full"
+              name="coverImageURL"
+              placeholder="https://example.com/cover.jpg"
+              pattern="https?://.+"
+              value={url}
+              onChange={(event) => setUrl(event.target.value)}
+            />
+          </label>
+        </details>
+      )}
       <p>JPEG・PNG・WebP（8MBまで）</p>
-      {initial && !removed && (
+      {initial && !removed && !url && (
         <input type="hidden" name="keepCover" value="1" />
       )}
-      {!setting && !preview && !existing && (
+      {!setting && !file && !existing && !url && (
         <p>選択しない場合は、上の画像が入ります。</p>
       )}
     </fieldset>
